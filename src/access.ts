@@ -38,7 +38,7 @@ export type Viewer = {
   user: ViewerUser | null
   /** Owner or team member of the business: everything is unlocked. Display only; the server re-checks. */
   staff: boolean
-  /** Holds the community product or bought any library item, checked with the Whop API. */
+  /** Holds the Quiz Forge product or is staff, checked on the server. */
   member: boolean
   /** Lockable item slugs this user may open (code, purchase or staff). */
   unlocked: string[]
@@ -71,7 +71,7 @@ export type ActionResult = { ok: true; viewer: Viewer; usesLeft?: number } | { o
 
 export const ERROR_MESSAGES: Record<AccessError, string> = {
   signed_out: 'Sign in with Whop first. Codes, unlocks and purchases are tied to your Whop account.',
-  not_member: 'Free codes are for Quiz Forge community members. Join the community (it’s free), then come back.',
+  not_member: 'Free codes are for Quiz Forge community members. Join Quiz Forge, then sign in with the same Whop account.',
   invalid: 'That code isn’t valid for your account. Check it reads like QF-XXXX-XXXX and is the code issued to you.',
   used_up: 'Your code has been used twice already, so it can’t unlock anything else. You can still buy this one for $5.',
   already_unlocked: 'You’ve already unlocked this one. Open it from the library.',

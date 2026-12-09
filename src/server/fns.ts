@@ -90,11 +90,10 @@ async function buildViewer(user: UserInfo | null): Promise<{ viewer: Viewer; sta
       if (ok) verified.push(row.item_slug)
     }
   }
-  const purchaseBacked = rows.some((r) => r.source === 'purchase' && verified.includes(r.item_slug))
 
   const staff = await staffCheck
   const unlocked = staff ? LOCKABLE_SLUGS : [...new Set([...verified, ...purchased])].filter(isLockable)
-  const member = staff || !!standing?.community || purchased.length > 0 || purchaseBacked
+  const member = staff || !!standing?.community
 
   return {
     standing,

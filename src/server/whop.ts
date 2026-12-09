@@ -63,7 +63,7 @@ export async function api<T>(path: string): Promise<T> {
 }
 
 export type WhopStanding = {
-  /** Holds the free community product. */
+  /** Holds the Quiz Forge community product. */
   community: boolean
   /** Library item slugs the user holds a paid membership for. */
   purchased: string[]

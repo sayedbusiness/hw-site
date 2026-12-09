@@ -215,7 +215,7 @@ export function UnlockActions({
         {!viewer.member ? (
           <>
             <p className="qf-fine">
-              Free codes are for Quiz Forge community members. Joining is free and gives you one code that unlocks any two items.
+              Quiz Forge membership includes one personal code that unlocks any two items.
             </p>
             <div className="qf-row">
               <a className="qf-btn qf-btn-ghost qf-btn-sm" href={COMMUNITY_URL} target="_blank" rel="noreferrer">
@@ -345,9 +345,9 @@ export function CodesPanel({
     setBusy(true)
     setError(null)
     try {
-      const fresh = await getViewer()
-      onViewer(fresh)
-      if (!fresh.member) setError('We don’t see a community membership on your Whop account yet.')
+      const result = await openMyCode()
+      onViewer(result.viewer)
+      if (!result.ok) setError(ERROR_MESSAGES[result.error])
     } catch {
       setError(ERROR_MESSAGES.unavailable)
     } finally {
@@ -360,7 +360,7 @@ export function CodesPanel({
   if (!viewer.user) {
     body = (
       <>
-        <p>Sign in with Whop and join the free Quiz Forge community to get one personal code that unlocks any two items.</p>
+        <p>Sign in with Whop and join Quiz Forge to get one personal code that unlocks any two items.</p>
         <a className="qf-btn qf-btn-ink" href={loginHref('/#codes')}>
           Sign in with Whop
         </a>
@@ -369,7 +369,7 @@ export function CodesPanel({
   } else if (!viewer.member) {
     body = (
       <>
-        <p>Free codes are for community members. Joining is free; come back here once you’ve joined.</p>
+        <p>Your Quiz Forge membership includes a code for two items. After joining, sign in with the same Whop account and check again.</p>
         <div className="qf-row">
           <a className="qf-btn qf-btn-primary" href={COMMUNITY_URL} target="_blank" rel="noreferrer">
             Join the Quiz Forge community

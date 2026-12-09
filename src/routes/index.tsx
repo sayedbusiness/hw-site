@@ -120,7 +120,7 @@ const BENEFITS = [
 
 const STEPS = [
   { title: 'Pick a subject', text: 'Open a practice test or study guide from the library. Biology is free to try.' },
-  { title: 'Unlock what you need', text: 'Join the free community for a code good for two items, or buy any item for $5.' },
+  { title: 'Unlock what you need', text: 'Join Quiz Forge for an included code good for two items, or buy any item for $5.' },
   { title: 'Answer and retry your misses', text: 'Get instant feedback on every answer, then rebuild the test from what you missed.' },
 ]
 
@@ -560,7 +560,7 @@ function Home() {
             <div>
               <h3>Unlock the library</h3>
               <p>
-                Join the free Quiz Forge community for one code that unlocks any two items, or buy any study guide or practice test
+                Join Quiz Forge for one included code that unlocks any two items, or buy any study guide or practice test
                 for $5, one time.
               </p>
             </div>

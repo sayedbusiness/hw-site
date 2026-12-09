@@ -9,10 +9,9 @@ export const BUSINESS_ID = 'biz_h4InQ3wkqUbUN4'
  */
 export const STAFF_USER_IDS: readonly string[] = ['user_yWDonn2qVxgMV']
 
-/** Free "Quiz Forge Community" product: an active membership makes a user a community member. */
-export const COMMUNITY_PRODUCT_ID = 'prod_EYBRhZmnSsGbJ'
-export const COMMUNITY_PLAN_ID = 'plan_fIaUEHFxlPZrn'
-export const COMMUNITY_URL = `https://whop.com/checkout/${COMMUNITY_PLAN_ID}/`
+/** Quiz Forge product: a current membership qualifies for the included two-use code. */
+export const COMMUNITY_PRODUCT_ID = 'prod_GXKrleKizkDHl'
+export const COMMUNITY_URL = 'https://whop.com/quiz-forge/quiz-forge-e7/'
 
 /** "Quiz Forge Study Library": one $5 one-time plan per library item (plan metadata carries item_slug). */
 export const LIBRARY_PRODUCT_ID = 'prod_9ykCA5YLCp9RK'
