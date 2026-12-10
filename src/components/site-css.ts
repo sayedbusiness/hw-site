@@ -187,7 +187,9 @@ export const SITE_CSS = `
 .qf-unlock{margin-top:40px;display:flex;align-items:center;gap:20px;padding:24px;background:var(--surface);scroll-margin-top:88px}
 .qf-unlock h3{font-size:20px;font-weight:600}
 .qf-unlock p{color:var(--mut);font-size:15px;margin-top:4px!important}
-.qf-unlock .qf-btn{margin-left:auto;flex:none}
+.qf-unlock-btns{margin-left:auto;flex:none;display:flex;flex-direction:column;gap:10px}
+.qf-unlock-price{color:var(--ink)!important}
+.qf-unlock-price strong{color:var(--grn)}
 .qf-unlock-icon{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--grnbg);color:var(--grn)}
 
 .qf-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -288,7 +290,8 @@ export const SITE_CSS = `
  .qf-stat{padding:18px 6px}
  .qf-stat-label{font-size:12px}
  .qf-unlock{flex-direction:column;align-items:flex-start}
- .qf-unlock .qf-btn{margin-left:0;width:100%}
+ .qf-unlock-btns{margin-left:0;width:100%}
+ .qf-unlock-btns .qf-btn{width:100%}
  .qf-codes-card{flex-direction:column;padding:20px}
  .qf-cta-band{padding:28px 22px}
  .qf-hero-ctas .qf-btn{flex:1 1 100%}

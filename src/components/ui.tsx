@@ -131,7 +131,7 @@ export function AccountMenu({
   if (!viewer.user) {
     return (
       <a className="qf-btn qf-btn-ink qf-btn-sm" href={loginHref(returnTo)}>
-        Sign in<span className="qf-hide-sm">&nbsp;with Whop</span>
+        Sign in<span className="qf-hide-sm">with Whop</span>
       </a>
     )
   }

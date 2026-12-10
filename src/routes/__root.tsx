@@ -6,6 +6,8 @@ import appCss from '../styles.css?url'
 import { DatabaseProvider } from 'whop-database/react'
 
 import { LOGO_URL, THEME_SCRIPT } from '../brand'
+import { SITE_CSS } from '../components/site-css'
+import { Logo } from '../components/ui'
 import { APP_ID } from '../config'
 
 const TITLE = 'Quiz Forge: Study guides and practice tests'
@@ -45,7 +47,40 @@ export const Route = createRootRoute({
     ],
   }),
   shellComponent: RootDocument,
+  notFoundComponent: NotFoundPage,
 })
+
+/** Branded 404 for any unknown address. The server still answers with a 404 status. */
+function NotFoundPage() {
+  return (
+    <div className="qf">
+      <style>{SITE_CSS}</style>
+      <meta name="robots" content="noindex" />
+      <header className="qf-header">
+        <div className="qf-wrap qf-header-row">
+          <a href="/" className="qf-logo" aria-label="Quiz Forge home">
+            <Logo />
+          </a>
+        </div>
+      </header>
+      <main id="main" className="qf-wrap qf-section" style={{ textAlign: 'center', minHeight: '60vh' }}>
+        <p className="qf-eyebrow">404</p>
+        <h1 style={{ fontSize: 'clamp(30px,5vw,44px)', fontWeight: 800, marginTop: 8 }}>We couldn&rsquo;t find that page</h1>
+        <p className="qf-sub" style={{ margin: '12px auto 28px', maxWidth: 460 }}>
+          The link may be old or mistyped. Start from the library, or try the free Biology practice test.
+        </p>
+        <div className="qf-hero-ctas" style={{ justifyContent: 'center' }}>
+          <a href="/#library" className="qf-btn qf-btn-primary">
+            Browse the library
+          </a>
+          <a href="/biology" className="qf-btn qf-btn-ghost">
+            Try the free practice test
+          </a>
+        </div>
+      </main>
+    </div>
+  )
+}
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
