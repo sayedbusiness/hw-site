@@ -7,6 +7,7 @@ import type { Viewer } from '../access'
 import type { Item } from '../library'
 import { LIBRARY, SUBJECTS } from '../library'
 import { getViewer } from '../server/fns'
+import { COMMUNITY_URL, MEMBERSHIP_MONTHLY_USD, MEMBERSHIP_ONE_TIME_USD, SITE_URL } from '../config'
 import { SITE_CSS } from '../components/site-css'
 import { SiteHeader } from '../components/site-header'
 import { CodesPanel, UnlockActions } from '../components/unlock'
@@ -24,6 +25,7 @@ export const Route = createFileRoute('/')({
       },
     ],
     links: [
+      { rel: 'canonical', href: `${SITE_URL}/` },
       { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
       { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
       {
@@ -563,10 +565,18 @@ function Home() {
                 Join Quiz Forge for one included code that unlocks any two items, or buy any study guide or practice test
                 for $5, one time.
               </p>
+              <p className="qf-unlock-price">
+                <strong>${MEMBERSHIP_ONE_TIME_USD} one time</strong> or <strong>${MEMBERSHIP_MONTHLY_USD} a month</strong>, paid on Whop.
+              </p>
             </div>
-            <button type="button" className="qf-btn qf-btn-primary" onClick={() => setCodesSignal((n) => n + 1)}>
-              <KeyIcon size={18} /> My free codes
-            </button>
+            <div className="qf-unlock-btns">
+              <a className="qf-btn qf-btn-primary" href={COMMUNITY_URL} target="_blank" rel="noreferrer">
+                Join Quiz Forge <ArrowIcon />
+              </a>
+              <button type="button" className="qf-btn qf-btn-ghost" onClick={() => setCodesSignal((n) => n + 1)}>
+                <KeyIcon size={18} /> My free codes
+              </button>
+            </div>
           </div>
         </section>
 

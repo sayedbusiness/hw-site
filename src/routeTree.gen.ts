@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BiologyRouteImport } from './routes/biology'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as LibrarySlugRouteImport } from './routes/library/$slug'
 import { Route as ApiOauthCallbackRouteImport } from './routes/api/oauth/callback'
 import { Route as ApiOauthLoginRouteImport } from './routes/api/oauth/login'
@@ -24,6 +25,11 @@ const IndexRoute = IndexRouteImport.update({
 const BiologyRoute = BiologyRouteImport.update({
   id: '/biology',
   path: '/biology',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LibrarySlugRoute = LibrarySlugRouteImport.update({
@@ -50,6 +56,7 @@ const ApiOauthLogoutRoute = ApiOauthLogoutRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/biology': typeof BiologyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/library/$slug': typeof LibrarySlugRoute
   '/api/oauth/callback': typeof ApiOauthCallbackRoute
   '/api/oauth/login': typeof ApiOauthLoginRoute
@@ -58,6 +65,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/biology': typeof BiologyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/library/$slug': typeof LibrarySlugRoute
   '/api/oauth/callback': typeof ApiOauthCallbackRoute
   '/api/oauth/login': typeof ApiOauthLoginRoute
@@ -67,6 +75,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/biology': typeof BiologyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/library/$slug': typeof LibrarySlugRoute
   '/api/oauth/callback': typeof ApiOauthCallbackRoute
   '/api/oauth/login': typeof ApiOauthLoginRoute
@@ -77,6 +86,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/biology'
+    | '/sitemap.xml'
     | '/library/$slug'
     | '/api/oauth/callback'
     | '/api/oauth/login'
@@ -85,6 +95,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/biology'
+    | '/sitemap.xml'
     | '/library/$slug'
     | '/api/oauth/callback'
     | '/api/oauth/login'
@@ -93,6 +104,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/biology'
+    | '/sitemap.xml'
     | '/library/$slug'
     | '/api/oauth/callback'
     | '/api/oauth/login'
@@ -102,6 +114,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BiologyRoute: typeof BiologyRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   LibrarySlugRoute: typeof LibrarySlugRoute
   ApiOauthCallbackRoute: typeof ApiOauthCallbackRoute
   ApiOauthLoginRoute: typeof ApiOauthLoginRoute
@@ -122,6 +135,13 @@ declare module '@tanstack/react-router' {
       path: '/biology'
       fullPath: '/biology'
       preLoaderRoute: typeof BiologyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/library/$slug': {
@@ -158,6 +178,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BiologyRoute: BiologyRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   LibrarySlugRoute: LibrarySlugRoute,
   ApiOauthCallbackRoute: ApiOauthCallbackRoute,
   ApiOauthLoginRoute: ApiOauthLoginRoute,

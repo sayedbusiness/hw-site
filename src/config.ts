@@ -18,6 +18,12 @@ export const LIBRARY_PRODUCT_ID = 'prod_9ykCA5YLCp9RK'
 
 export const ITEM_PRICE_USD = 5
 
+/** Quiz Forge membership prices as set on Whop (prod_GXKrleKizkDHl). Update here if they change on Whop. */
+export const MEMBERSHIP_ONE_TIME_USD = 12
+export const MEMBERSHIP_MONTHLY_USD = 15
+
+export const SITE_URL = 'https://quiz-forge.whop.site'
+
 export const PLAN_IDS: Record<string, string> = {
   'bio-test': 'plan_6VeiXnEozBXV9',
   'bio-guide': 'plan_pYo3AlUgRl5ZM',
