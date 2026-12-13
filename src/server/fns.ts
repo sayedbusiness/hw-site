@@ -4,7 +4,8 @@ import { getRequest, setResponseStatus } from '@tanstack/react-start/server'
 
 import type { AccessError, ActionResult, ItemContent, Viewer, ViewerCode } from '../access'
 import { SIGNED_OUT_VIEWER } from '../access'
-import { LIBRARY, findItem, isLockable } from '../library'
+import { LEGACY_EXPANSION_CUTOFF } from '../config'
+import { LIBRARY, findItem, isLockable, expandUnlocks, legacyCourse } from '../library'
 import { currentUser } from '../lib/session'
 import type { UserInfo } from '../lib/session'
 import type { CodeDoc, UnlockDoc } from './db'
@@ -92,7 +93,13 @@ async function buildViewer(user: UserInfo | null): Promise<{ viewer: Viewer; sta
   }
 
   const staff = await staffCheck
-  const unlocked = staff ? LOCKABLE_SLUGS : [...new Set([...verified, ...purchased])].filter(isLockable)
+  // Only legacy items recorded or bought before bundles went on sale expand to a whole subject.
+  const cutoff = Date.parse(LEGACY_EXPANSION_CUTOFF)
+  const boughtAt = standing?.purchasedAt ?? {}
+  const before = (iso?: string) => !!iso && Date.parse(iso) < cutoff
+  const recordedBefore = new Set(rows.filter((r) => before(r.created_at)).map((r) => r.item_slug))
+  const legacyEligible = (slug: string) => recordedBefore.has(slug) || before(boughtAt[slug])
+  const unlocked = staff ? LOCKABLE_SLUGS : expandUnlocks([...verified, ...purchased], legacyEligible).filter(isLockable)
   const member = staff || !!standing?.community
 
   return {
@@ -129,7 +136,7 @@ const slugShape = (value: unknown): string => {
 /** A slug that names a lockable library item, or the request is rejected before the handler runs. */
 const lockableSlug = (value: unknown): string => {
   const slug = slugShape(value)
-  if (!isLockable(slug)) throw new Error('Invalid request')
+  if (!isLockable(slug) || legacyCourse(slug)) throw new Error('Invalid request')
   return slug
 }
 
@@ -224,7 +231,7 @@ export const confirmPurchase = createServerFn({ method: 'POST' })
     const fresh = (await buildViewer(user)).viewer
     return {
       ok: true,
-      viewer: { ...fresh, member: true, unlocked: [...new Set([...fresh.unlocked, data.slug])] },
+      viewer: { ...fresh, unlocked: [...new Set([...fresh.unlocked, data.slug])] },
     }
   })
 
@@ -253,6 +260,18 @@ export const getItemPage = createServerFn({ method: 'GET' })
       return { viewer, unlocked: false, content: null }
     }
 
-    const { itemContent } = await import('./content.server')
-    return { viewer, unlocked: true, content: itemContent(item) }
+    const { lessonContent } = await import('./content.server')
+    return { viewer, unlocked: true, content: await lessonContent(item.slug) }
   })
+
+/** Cumulative tests contain only topic bundles authorized for this visitor. */
+export const getCoursePage = createServerFn({method:'GET'})
+ .validator((data:unknown)=>{const id=record(data).id;if(typeof id!=='string'||!/^\d{5}$/.test(id))throw new Error('Invalid course');return {id}})
+ .handler(async({data})=>{
+  const {COURSES,courseBundles}=await import('../curriculum/catalog')
+  if(!COURSES.some(c=>c.id===data.id))throw notFound()
+  const {viewer}=await buildViewer(await currentUser())
+  const allowed=courseBundles(data.id).filter(b=>viewer.unlocked.includes(b.slug))
+  const {lessonContent}=await import('./content.server')
+  return {viewer,lessons:await Promise.all(allowed.map(b=>lessonContent(b.slug)))}
+ })

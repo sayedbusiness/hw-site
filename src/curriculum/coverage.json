@@ -1,0 +1,140 @@
+{
+  "04104": {
+    "kind": "academic",
+    "note": "Biology of the Living Earth as Franklin's 9th-grade classes teach it: Essentials/Observation, Ecology, Energy, Homeostasis in semester 1, then evolution, inheritance and ecosystem stability.",
+    "units": [
+      {
+        "title": "Semester 1 final review",
+        "topics": [
+          {
+            "title": "Biology Semester 1 Final: Essentials, Ecology, Energy and Homeostasis",
+            "slug": "bio-final-semester-1"
+          }
+        ]
+      },
+      {
+        "title": "Essentials and observation",
+        "topics": [
+          {
+            "title": "Science practices: experiments, variables and data",
+            "slug": "bio-science-practices"
+          }
+        ]
+      },
+      {
+        "title": "Ecology",
+        "topics": [
+          {
+            "title": "Ecosystems: energy flow and matter cycles",
+            "slug": "bio-ecology"
+          },
+          {
+            "title": "Species interactions, food webs and biodiversity",
+            "slug": "bio-ecosystem-interactions"
+          },
+          {
+            "title": "Population growth and carrying capacity",
+            "slug": "bio-populations-human-impact"
+          }
+        ]
+      },
+      {
+        "title": "Energy",
+        "topics": [
+          {
+            "title": "Biomolecules: carbon and the molecules of life",
+            "slug": "bio-macromolecules"
+          },
+          {
+            "title": "Enzymes, ATP and metabolism",
+            "slug": "bio-enzymes-atp"
+          },
+          {
+            "title": "Photosynthesis",
+            "slug": "bio-photosynthesis"
+          },
+          {
+            "title": "Cellular respiration",
+            "slug": "bio-cellular-respiration"
+          },
+          {
+            "title": "Earth's atmosphere and the carbon cycle over time",
+            "slug": "bio-atmosphere-history"
+          }
+        ]
+      },
+      {
+        "title": "Homeostasis",
+        "topics": [
+          {
+            "title": "Cell structure and organelles",
+            "slug": "bio-cell-structure"
+          },
+          {
+            "title": "Membrane transport: diffusion, osmosis and active transport",
+            "slug": "bio-membranes"
+          },
+          {
+            "title": "Levels of organization, body systems and homeostasis",
+            "slug": "bio-organization-homeostasis"
+          },
+          {
+            "title": "The cell cycle, mitosis and cancer",
+            "slug": "bio-cell-cycle"
+          }
+        ]
+      },
+      {
+        "title": "Evidence of common ancestry and diversity",
+        "topics": [
+          {
+            "title": "Natural selection and evidence for evolution",
+            "slug": "bio-evolution"
+          },
+          {
+            "title": "Speciation, cladograms and classification",
+            "slug": "bio-speciation-classification"
+          },
+          {
+            "title": "Fossils, geologic time and plate tectonics",
+            "slug": "bio-fossils-earth-history"
+          }
+        ]
+      },
+      {
+        "title": "Inheritance of traits",
+        "topics": [
+          {
+            "title": "DNA replication and protein synthesis",
+            "slug": "bio-gene-expression"
+          },
+          {
+            "title": "Meiosis and genetic variation",
+            "slug": "bio-meiosis"
+          },
+          {
+            "title": "Mendelian genetics and Punnett squares",
+            "slug": "bio-inheritance"
+          },
+          {
+            "title": "Complex inheritance, pedigrees and mutations",
+            "slug": "bio-complex-inheritance"
+          }
+        ]
+      },
+      {
+        "title": "Ecosystem stability and climate change",
+        "topics": [
+          {
+            "title": "Climate change and ecosystem stability",
+            "slug": "bio-climate-change-ecosystems"
+          },
+          {
+            "title": "Biodiversity, human impact and solutions",
+            "slug": "bio-biodiversity-conservation"
+          }
+        ]
+      }
+    ]
+  }
+}

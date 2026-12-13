@@ -3,14 +3,16 @@ import { whopStanding } from '../src/server/whop.ts'
 
 const originalFetch = globalThis.fetch
 const userId = 'user_member'
-afterEach(() => { globalThis.fetch = originalFetch })
+afterEach(() => {
+  globalThis.fetch = originalFetch
+})
 
 function memberships(rows) {
-  globalThis.fetch = (async (input) => {
+  globalThis.fetch = async (input) => {
     const url = new URL(String(input))
     const products = url.searchParams.getAll('product_ids[]')
     return Response.json({ data: rows.filter((row) => products.includes(row.product_id)) })
-  })
+  }
   process.env.WHOP_API_ORIGIN = 'https://api.whop.com'
 }
 

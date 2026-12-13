@@ -1,12 +1,14 @@
-import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
-import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { page } from '@whop/cli/pages'
 
 import type { Viewer } from '../access'
 import type { Item } from '../library'
-import { LIBRARY, SUBJECTS } from '../library'
+import { BUNDLES, COURSES } from '../curriculum/catalog'
+import { CourseLibrary } from '../components/course-library'
 import { getViewer } from '../server/fns'
+import { COMMUNITY_URL, FINAL_PRICE_USD, ITEM_PRICE_USD, MEMBERSHIP_MONTHLY_USD, MEMBERSHIP_ONE_TIME_USD, SITE_URL } from '../config'
 import { SITE_CSS } from '../components/site-css'
 import { SiteHeader } from '../components/site-header'
 import { CodesPanel, UnlockActions } from '../components/unlock'
@@ -24,6 +26,7 @@ export const Route = createFileRoute('/')({
       },
     ],
     links: [
+      { rel: 'canonical', href: `${SITE_URL}/` },
       { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
       { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
       {
@@ -36,184 +39,18 @@ export const Route = createFileRoute('/')({
   component: Home,
 })
 
-const STATS = [
-  { value: 144, label: 'free Biology questions' },
-  { value: LIBRARY.length, label: 'study guides and tests' },
-  { value: SUBJECTS.length, label: 'subjects' },
-]
-
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties
 
-/** Adds `is-in` to every `[data-reveal]` element under `root` as it scrolls into view. */
-function useReveal(root: React.RefObject<HTMLElement | null>) {
-  useEffect(() => {
-    const els = Array.from(root.current?.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-in)') ?? [])
-    if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
-      els.forEach((el) => el.classList.add('is-in'))
-      return
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-in')
-            io.unobserve(entry.target)
-          }
-        }
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
-    )
-    els.forEach((el) => io.observe(el))
-    return () => io.disconnect()
-  }, [root])
-}
-
-function tilt(e: ReactPointerEvent<HTMLElement>) {
-  if (e.pointerType !== 'mouse') return
-  const el = e.currentTarget
-  const r = el.getBoundingClientRect()
-  const x = (e.clientX - r.left) / r.width - 0.5
-  const y = (e.clientY - r.top) / r.height - 0.5
-  el.style.setProperty('--ry', `${(x * 7).toFixed(2)}deg`)
-  el.style.setProperty('--rx', `${(-y * 7).toFixed(2)}deg`)
-}
-
-function untilt(e: ReactPointerEvent<HTMLElement>) {
-  e.currentTarget.style.removeProperty('--rx')
-  e.currentTarget.style.removeProperty('--ry')
-}
-
-function ShuffleIcon() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M4 7h3.5c2 0 3.2 1 4.3 2.8l.4.7M4 17h3.5c2 0 3.2-1 4.3-2.8l1.4-2.4C14.3 10 15.5 9 17.5 9H20M20 9l-2.5-2.5M20 9l-2.5 2.5M15 15.6c.7.9 1.5 1.4 2.5 1.4H20m0 0l-2.5-2.5M20 17l-2.5 2.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-function RetryIcon() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M10 10l4 4M14 10l-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  )
-}
-
-function BookIcon() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5v-15zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5v-15z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-const BENEFITS = [
-  { icon: <CheckIcon />, title: 'Instant feedback', text: 'See right or wrong the moment you answer, with a clear explanation of why.' },
-  { icon: <ShuffleIcon />, title: 'Shuffled retakes', text: 'Questions and choices reshuffle every attempt, so you learn the idea, not the order.' },
-  { icon: <RetryIcon />, title: 'Retry only your misses', text: 'One tap rebuilds the test from the questions you got wrong.' },
-  { icon: <BookIcon />, title: 'Built from real study guides', text: 'Every question maps back to a topic in our study guides.' },
-]
 
 const STEPS = [
-  { title: 'Pick a subject', text: 'Open a practice test or study guide from the library. Biology is free to try.' },
-  { title: 'Unlock what you need', text: 'Join Quiz Forge for an included code good for two items, or buy any item for $5.' },
-  { title: 'Answer and retry your misses', text: 'Get instant feedback on every answer, then rebuild the test from what you missed.' },
+  { title: 'Find your class and topic', text: 'Search the Franklin catalog by class name or course code, then open the unit your test covers.' },
+  { title: 'Read the guide', text: 'Each section explains one idea, works an example step by step, and flags the mistakes teachers see most.' },
+  { title: 'Take the practice test', text: 'Questions mix recall, application and multi-step reasoning. Every answer comes with the why.' },
+  { title: 'Retry only your misses', text: 'Rebuild the test from what you got wrong, reshuffled, until it sticks.' },
 ]
-
-const HEADLINE = ['Study', 'smarter', 'with', 'tests', 'that']
-const HEADLINE_HL = ['explain', 'every', 'answer']
-
-function Headline() {
-  return (
-    <h1 className="qf-headline">
-      {HEADLINE.map((w, i) => (
-        <Fragment key={w}>
-          <span className="qf-word" style={delay(80 + i * 70)}>
-            {w}
-          </span>{' '}
-        </Fragment>
-      ))}
-      <span className="qf-hl qf-hl-in" style={delay(80 + HEADLINE.length * 70)}>
-        {HEADLINE_HL.map((w, i) => (
-          <Fragment key={w}>
-            {i > 0 && ' '}
-            <span className="qf-word" style={delay(80 + (HEADLINE.length + i) * 70)}>
-              {w}
-            </span>
-          </Fragment>
-        ))}
-      </span>
-    </h1>
-  )
-}
-
-function StatStrip() {
-  const ref = useRef<HTMLDivElement>(null)
-  const [values, setValues] = useState(() => STATS.map((s) => s.value))
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el || prefersReducedMotion() || !('IntersectionObserver' in window)) return
-    let raf = 0
-    setValues(STATS.map(() => 0))
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
-        io.disconnect()
-        const start = performance.now()
-        const duration = 1300
-        const step = (now: number) => {
-          const t = Math.min(1, (now - start) / duration)
-          const eased = 1 - Math.pow(1 - t, 3)
-          setValues(STATS.map((s) => Math.round(s.value * eased)))
-          if (t < 1) raf = requestAnimationFrame(step)
-        }
-        raf = requestAnimationFrame(step)
-      },
-      { threshold: 0.4 },
-    )
-    io.observe(el)
-    return () => {
-      io.disconnect()
-      cancelAnimationFrame(raf)
-    }
-  }, [])
-
-  return (
-    <section className="qf-wrap" aria-label="Library at a glance">
-      <div ref={ref} className="qf-stats" data-reveal>
-        {STATS.map((s, i) => (
-          <div key={s.label} className="qf-stat">
-            <span className="qf-stat-num" aria-hidden="true">
-              {values[i]}
-            </span>
-            <span className="qf-sr">{s.value}</span>
-            <span className="qf-stat-label">{s.label}</span>
-          </div>
-        ))}
-      </div>
-    </section>
-  )
-}
-
-function HeroDecor() {
-  return (
-    <div className="qf-decor" aria-hidden="true">
-      <span className="qf-ring" style={{ top: '14%', left: '4%', width: 70, height: 70, animationDuration: '11s' }} />
-      <span className="qf-ring qf-ring-fill" style={{ top: '70%', left: '44%', width: 22, height: 22, animationDuration: '8s', animationDelay: '-3s' }} />
-      <span className="qf-ring qf-hide-sm" style={{ top: '8%', left: '58%', width: 34, height: 34, animationDuration: '9s', animationDelay: '-5s' }} />
-      <span className="qf-ring qf-ring-fill qf-hide-sm" style={{ top: '82%', left: '92%', width: 16, height: 16, animationDuration: '7s', animationDelay: '-2s' }} />
-      <span className="qf-chip" style={{ top: '76%', left: '6%', animationDuration: '10s', animationDelay: '-1s' }}>A</span>
-      <span className="qf-chip qf-chip-bad qf-hide-sm" style={{ top: '6%', left: '40%', animationDuration: '12s', animationDelay: '-6s' }}>B</span>
-      <span className="qf-chip qf-chip-ok" style={{ top: '4%', left: '88%', animationDuration: '9s', animationDelay: '-4s' }}>C</span>
-      <span className="qf-chip qf-hide-sm" style={{ top: '88%', left: '64%', animationDuration: '11s', animationDelay: '-7s' }}>D</span>
-    </div>
-  )
-}
 
 function LockedDialog({
   item,
@@ -291,7 +128,7 @@ function LockedDialog({
             'It’s unlocked on your account.'
           ) : (
             <>
-              <strong>{item.title}</strong> is part of Quiz Forge&rsquo;s paid library. Redeem your free community code or buy it for $5,
+              <strong>{item.title}</strong> is part of Quiz Forge&rsquo;s paid library. Redeem your free community code or buy it for ${item.price},
               one time.
             </>
           )}
@@ -314,108 +151,26 @@ function LockedDialog({
   )
 }
 
-function lockedCta(viewer: Viewer): string {
-  if (!viewer.user) return 'Sign in to unlock'
-  if (!viewer.member) return '$5 or join for a free code'
-  if (!viewer.code || viewer.code.usesLeft > 0) return 'Use your code or $5'
-  return 'Buy for $5'
-}
-
-function LibraryCard({
-  item,
-  viewer,
-  justUnlocked,
-  onLocked,
-}: {
-  item: Item
-  viewer: Viewer
-  justUnlocked: boolean
-  onLocked: (item: Item) => void
-}) {
-  const owned = !item.unlocked && viewer.unlocked.includes(item.slug)
-
-  const top = (
-    <div className="qf-card-top">
-      <span className={`qf-badge ${item.kind === 'Practice test' ? 'qf-badge-test' : 'qf-badge-guide'}`}>{item.kind}</span>
-      {item.unlocked ? (
-        <span className="qf-badge qf-badge-free">Free · Open</span>
-      ) : owned ? (
-        <span className="qf-badge qf-badge-free">
-          <UnlockedIcon size={14} /> Unlocked · Open
-        </span>
-      ) : (
-        <span className="qf-badge qf-badge-locked">
-          <LockIcon size={14} /> Locked
-        </span>
-      )}
-    </div>
-  )
-  const text = (
-    <>
-      <h4 className="qf-card-title">{item.title}</h4>
-      <p className="qf-card-desc">{item.description}</p>
-    </>
-  )
-
-  if (item.unlocked || owned) {
-    return (
-      <a
-        className={`qf-card qf-card-open${owned ? ' qf-card-unlocked' : ''}${justUnlocked ? ' qf-just-unlocked' : ''}`}
-        href={item.href}
-        onPointerMove={tilt}
-        onPointerLeave={untilt}
-      >
-        {justUnlocked && (
-          <span className="qf-burst" aria-hidden="true">
-            <LockIcon size={22} />
-          </span>
-        )}
-        {top}
-        {text}
-        <div className="qf-card-foot">
-          <span>{item.count}</span>
-          <span className="qf-card-cta">{item.unlocked ? 'Start now →' : 'Open →'}</span>
-        </div>
-      </a>
-    )
-  }
-
-  const cta = lockedCta(viewer)
-  return (
-    <button
-      type="button"
-      className="qf-card qf-card-locked"
-      onClick={() => onLocked(item)}
-      onPointerMove={tilt}
-      onPointerLeave={untilt}
-      aria-haspopup="dialog"
-      aria-label={`${item.title}, locked. ${item.count}. ${cta}.`}
-    >
-      <span className="qf-card-lock" aria-hidden="true">
-        <LockIcon size={20} />
-      </span>
-      {top}
-      {text}
-      <div className="qf-card-foot">
-        <span>{item.count}</span>
-        <span className="qf-card-cta">{cta}</span>
-      </div>
-    </button>
-  )
-}
-
 function Home() {
   const initial = Route.useLoaderData()
   const [viewer, setViewer] = useState<Viewer>(initial)
   const [dialogItem, setDialogItem] = useState<Item | null>(null)
   const pendingUnlock = useRef<string | null>(null)
-  const [justUnlocked, setJustUnlocked] = useState<string | null>(null)
+  
   const [codesSignal, setCodesSignal] = useState(0)
   const [authError, setAuthError] = useState(false)
   const { theme, toggle } = useTheme()
   const rootRef = useRef<HTMLDivElement>(null)
-  useReveal(rootRef)
   const year = new Date().getFullYear()
+  const [query, setQuery] = useState('')
+  // Each bundle's first course is its primary class; the chips list those, not every partial or support course.
+  // The semester final is the product most freshmen come for, so the hero names it once it is published.
+  const final = BUNDLES.find((b) => b.slug === 'bio-final-semester-1')
+  const ready = COURSES.map((c) => ({ ...c, n: BUNDLES.filter((b) => b.courseIds[0] === c.id).length }))
+    .filter((c) => c.n > 0)
+    .sort((a, b) => b.n - a.n || a.name.localeCompare(b.name))
+    .slice(0, 6)
+    .map((c) => ({ ...c, topics: `${c.n} topic${c.n === 1 ? '' : 's'}` }))
 
   useEffect(() => setViewer(initial), [initial])
 
@@ -434,8 +189,7 @@ function Home() {
     const slug = pendingUnlock.current
     pendingUnlock.current = null
     if (slug) {
-      setJustUnlocked(slug)
-      setTimeout(() => setJustUnlocked(null), 1400)
+      window.location.href = `/library/${slug}`
     }
   }, [])
   const markUnlocked = useCallback((slug: string) => {
@@ -467,117 +221,139 @@ function Home() {
           </div>
         )}
 
-        <div className="qf-hero-shell">
-          <HeroDecor />
-          <section className="qf-wrap qf-hero">
-            <div className="qf-hero-copy">
-              <p className="qf-eyebrow qf-up" style={delay(0)}>
-                Study guides + practice tests
-              </p>
-              <Headline />
-              <p className="qf-lead qf-up" style={delay(620)}>
-                Quiz Forge pairs clear study guides with practice tests that give instant feedback, so every miss turns into
-                something you actually understand.
-              </p>
-              <div className="qf-hero-ctas qf-up" style={delay(740)}>
-                <a href="#library" className="qf-btn qf-btn-primary qf-btn-lift">
-                  Browse the library <ArrowIcon />
-                </a>
-                <a href="/biology" className="qf-btn qf-btn-ghost qf-btn-lift">
-                  Try a free practice test <ArrowIcon />
-                </a>
-              </div>
-            </div>
-
-            <div className="qf-hero-card-wrap qf-up" style={delay(420)}>
-              <div className="qf-panel qf-hero-card" aria-hidden="true">
-                <div className="qf-mini-head">
-                  <span className="qf-badge qf-badge-test">Biology · Q 12 of 144</span>
-                  <span className="qf-mini-score">11 / 11</span>
-                </div>
-                <p className="qf-mini-q">Which macromolecule stores genetic information?</p>
-                <ul className="qf-mini-opts">
-                  <li>A. Carbohydrates</li>
-                  <li>B. Lipids</li>
-                  <li className="qf-mini-right">
-                    C. Nucleic acids <CheckIcon />
-                  </li>
-                  <li>D. Proteins</li>
+        <section className="qf-wrap qf-hero" aria-labelledby="hero-title">
+          <div className="qf-hero-copy">
+            <p className="qf-kicker qf-up" style={delay(0)}>
+              For Franklin High School students, grades 9–12
+            </p>
+            <h1 id="hero-title" className="qf-headline qf-up" style={delay(60)}>
+              What’s your next test in?
+            </h1>
+            <form
+              className="qf-finder qf-up"
+              style={delay(160)}
+              role="search"
+              onSubmit={(e) => {
+                e.preventDefault()
+                document.getElementById('library')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+              }}
+            >
+              <label htmlFor="class-finder" className="qf-sr">
+                Find your class
+              </label>
+              <input
+                id="class-finder"
+                type="search"
+                autoComplete="off"
+                placeholder="Biology, Math 1, AP Chem, or a course code"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+              <button type="submit" className="qf-btn qf-btn-primary">
+                Find topics
+              </button>
+            </form>
+            {final && (
+              <a className="qf-feature qf-up" style={delay(220)} href={`/library/${final.slug}`}>
+                <span className="qf-feature-tag">Biology final coming up?</span>
+                <strong>Semester 1 Final review</strong>
+                <span>
+                  A {final.questionCount}-question practice final and one study guide for Essentials, Ecology, Energy and
+                  Homeostasis. Questions reshuffle every attempt.
+                </span>
+                <span className="qf-feature-cta">
+                  Start studying <ArrowIcon />
+                </span>
+              </a>
+            )}
+            {ready.length > 0 && (
+              <div className="qf-ready qf-up" style={delay(240)}>
+                <span>Ready now:</span>
+                <ul>
+                  {ready.map((c) => (
+                    <li key={c.id}>
+                      <a href={`/courses/${c.id}`}>
+                        {c.name} <small>{c.topics}</small>
+                      </a>
+                    </li>
+                  ))}
                 </ul>
-                <p className="qf-mini-exp">
-                  <strong>Why:</strong> DNA and RNA are <span className="qf-hl">nucleic acids</span>, built from nucleotides
-                  whose base sequence encodes genes.
-                </p>
               </div>
-            </div>
-          </section>
-        </div>
+            )}
+            <p className="qf-lead qf-up" style={delay(300)}>
+              Each topic is a full study guide with worked examples plus a matching practice test, ${ITEM_PRICE_USD} once. A semester final, every topic of a semester in one guide and one long test, is ${FINAL_PRICE_USD}.
+              Not sure yet? <a href="/biology">Take the free Biology test</a>.
+            </p>
+          </div>
 
-        <section className="qf-wrap qf-benefits" aria-label="Why Quiz Forge">
-          {BENEFITS.map((b, i) => (
-            <div key={b.title} className="qf-benefit" data-reveal style={delay(i * 80)}>
-              <span className="qf-benefit-icon">{b.icon}</span>
-              <div>
-                <h3>{b.title}</h3>
-                <p>{b.text}</p>
+          <div className="qf-hero-card-wrap qf-up" style={delay(200)}>
+            <div className="qf-panel qf-hero-card" aria-hidden="true">
+              <div className="qf-mini-head">
+                <span className="qf-badge qf-badge-test">Biology · question 12 of 144</span>
+                <span className="qf-mini-score">11 right so far</span>
               </div>
+              <p className="qf-mini-q">Which macromolecule stores genetic information?</p>
+              <ul className="qf-mini-opts">
+                <li>A. Carbohydrates</li>
+                <li>B. Lipids</li>
+                <li className="qf-mini-right">
+                  C. Nucleic acids <CheckIcon />
+                </li>
+                <li>D. Proteins</li>
+              </ul>
+              <p className="qf-mini-exp">
+                <strong>Why:</strong> DNA and RNA are <span className="qf-hl">nucleic acids</span>, built from nucleotides
+                whose base sequence encodes genes.
+              </p>
             </div>
-          ))}
+          </div>
         </section>
-
-        <StatStrip />
 
         <CodesPanel viewer={viewer} onViewer={setViewer} openSignal={codesSignal} />
 
         <section id="library" className="qf-wrap qf-section" aria-labelledby="library-title">
-          <div className="qf-section-head" data-reveal>
-            <p className="qf-eyebrow">The library</p>
-            <h2 id="library-title">Study guides and practice tests by subject</h2>
+          <div className="qf-section-head">
+            <h2 id="library-title">The library</h2>
             <p className="qf-sub">
-              Biology&rsquo;s practice test is free. Unlock anything else with your free community code, or for $5 each.
+              Every class in Franklin’s 2026–27 catalog. Classes with finished topics come first; the rest are being written,
+              and nothing unfinished is for sale.
             </p>
           </div>
 
-          {SUBJECTS.map((subject) => (
-            <div key={subject} className="qf-subject">
-              <h3 className="qf-subject-title" data-reveal>
-                {subject}
-              </h3>
-              <div className="qf-grid">
-                {LIBRARY.filter((i) => i.subject === subject).map((item, i) => (
-                  <div key={item.slug} className="qf-cell" data-reveal style={delay(60 + i * 90)}>
-                    <LibraryCard item={item} viewer={viewer} justUnlocked={justUnlocked === item.slug} onLocked={setDialogItem} />
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
+          <CourseLibrary viewer={viewer} query={query} onQuery={setQuery} />
 
-          <div id="unlock" className="qf-panel qf-unlock" data-reveal>
+          <div id="unlock" className="qf-panel qf-unlock">
             <span className="qf-unlock-icon">
               <LockIcon size={24} />
             </span>
             <div>
               <h3>Unlock the library</h3>
               <p>
-                Join Quiz Forge for one included code that unlocks any two items, or buy any study guide or practice test
-                for $5, one time.
+                Join Quiz Forge and get a code that unlocks any one topic, study guide and practice test. After that, each topic
+                is ${ITEM_PRICE_USD} and each semester final ${FINAL_PRICE_USD}, one time.
+              </p>
+              <p className="qf-unlock-price">
+                <strong>${MEMBERSHIP_ONE_TIME_USD} one time</strong> or <strong>${MEMBERSHIP_MONTHLY_USD} a month</strong>, paid on Whop.
               </p>
             </div>
-            <button type="button" className="qf-btn qf-btn-primary" onClick={() => setCodesSignal((n) => n + 1)}>
-              <KeyIcon size={18} /> My free codes
-            </button>
+            <div className="qf-unlock-btns">
+              <a className="qf-btn qf-btn-primary" href={COMMUNITY_URL} target="_blank" rel="noreferrer">
+                Join Quiz Forge <ArrowIcon />
+              </a>
+              <button type="button" className="qf-btn qf-btn-ghost" onClick={() => setCodesSignal((n) => n + 1)}>
+                <KeyIcon size={18} /> My free codes
+              </button>
+            </div>
           </div>
         </section>
 
         <section id="how" className="qf-wrap qf-section" aria-labelledby="how-title">
-          <div className="qf-section-head" data-reveal>
-            <p className="qf-eyebrow">How it works</p>
-            <h2 id="how-title">Three steps from &ldquo;huh?&rdquo; to &ldquo;got it&rdquo;</h2>
+          <div className="qf-section-head">
+            <h2 id="how-title">How a topic works</h2>
           </div>
           <ol className="qf-steps">
             {STEPS.map((s, i) => (
-              <li key={s.title} className="qf-panel qf-step" data-reveal style={delay(i * 110)}>
+              <li key={s.title} className="qf-panel qf-step">
                 <span className="qf-step-num">{i + 1}</span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
@@ -587,14 +363,14 @@ function Home() {
         </section>
 
         <section className="qf-wrap qf-section">
-          <div className="qf-cta-band" data-reveal>
+          <div className="qf-cta-band">
             <div>
-              <h2>Start with 144 free Biology questions</h2>
-              <p>No sign-up needed. See how instant feedback changes the way you study.</p>
+              <h2>Try it free first</h2>
+              <p>144 Biology questions with an explanation for every answer. No sign-up needed.</p>
             </div>
             <div className="qf-hero-ctas">
               <a href="/biology" className="qf-btn qf-btn-light qf-btn-lift">
-                Try the free practice test <ArrowIcon />
+                Take the free Biology test
               </a>
               <a href="#library" className="qf-btn qf-btn-outline-light qf-btn-lift">
                 Browse the library

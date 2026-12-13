@@ -48,12 +48,7 @@ export type Viewer = {
   notice: string | null
 }
 
-export type ItemContent = {
-  heading: string
-  intro: string
-  outline: string[]
-  note: string
-}
+export type ItemContent = import('./curriculum/types').Lesson
 
 export type AccessError =
   | 'signed_out'
@@ -73,7 +68,7 @@ export const ERROR_MESSAGES: Record<AccessError, string> = {
   signed_out: 'Sign in with Whop first. Codes, unlocks and purchases are tied to your Whop account.',
   not_member: 'Free codes are for Quiz Forge community members. Join Quiz Forge, then sign in with the same Whop account.',
   invalid: 'That code isn’t valid for your account. Check it reads like QF-XXXX-XXXX and is the code issued to you.',
-  used_up: 'Your code has been used twice already, so it can’t unlock anything else. You can still buy this one for $5.',
+  used_up: 'Your free code has already been used, so it can’t unlock anything else. You can still buy this one.',
   already_unlocked: 'You’ve already unlocked this one. Open it from the library.',
   no_code: 'You don’t have a code yet. Open “My free codes” to get yours.',
   not_lockable: 'This item is free for everyone, no code needed.',

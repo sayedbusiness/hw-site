@@ -1,0 +1,1542 @@
+[
+  {
+    "id": "12126",
+    "name": "Advanced Graphic Communications",
+    "department": "Career Technical Education",
+    "grades": "10-12",
+    "page": 1
+  },
+  {
+    "id": "12155",
+    "name": "Advanced Production & Broadcasting",
+    "department": "Career Technical Education",
+    "grades": "11-12",
+    "page": 1
+  },
+  {
+    "id": "12125",
+    "name": "Animation, Advanced",
+    "department": "Career Technical Education",
+    "grades": "11-12",
+    "page": 1
+  },
+  {
+    "id": "12168",
+    "name": "Animation, Intermediate",
+    "department": "Career Technical Education",
+    "grades": "10-11",
+    "page": 1
+  },
+  {
+    "id": "12167",
+    "name": "Animation, Introduction to",
+    "department": "Career Technical Education",
+    "grades": "10",
+    "page": 2
+  },
+  {
+    "id": "12118",
+    "name": "AP Computer Science A",
+    "department": "Career Technical Education",
+    "grades": "10-12",
+    "page": 2
+  },
+  {
+    "id": "12116",
+    "name": "AP Computer Science Principles",
+    "department": "Career Technical Education",
+    "grades": "10-12",
+    "page": 2
+  },
+  {
+    "id": "12010",
+    "name": "Business Finance",
+    "department": "Career Technical Education",
+    "grades": "12",
+    "page": 2
+  },
+  {
+    "id": "12022",
+    "name": "Business Law",
+    "department": "Career Technical Education",
+    "grades": "10-12",
+    "page": 3
+  },
+  {
+    "id": "12002",
+    "name": "Business Leadership I",
+    "department": "Career Technical Education",
+    "grades": "10",
+    "page": 3
+  },
+  {
+    "id": "12003",
+    "name": "Business Leadership II",
+    "department": "Career Technical Education",
+    "grades": "11",
+    "page": 3
+  },
+  {
+    "id": "12100",
+    "name": "Computer Aided Design/Drafting (CADD)",
+    "department": "Career Technical Education",
+    "grades": "09-10",
+    "page": 3
+  },
+  {
+    "id": "12110",
+    "name": "Computer Programming Language",
+    "department": "Career Technical Education",
+    "grades": "11-12",
+    "page": 3
+  },
+  {
+    "id": "12147",
+    "name": "Computer Tech Service & Repair B",
+    "department": "Career Technical Education",
+    "grades": "12",
+    "page": 4
+  },
+  {
+    "id": "12111",
+    "name": "Computer Technology",
+    "department": "Career Technical Education",
+    "grades": "09-12",
+    "page": 4
+  },
+  {
+    "id": "12144",
+    "name": "Digital Art and Graphic Design II",
+    "department": "Career Technical Education",
+    "grades": "10-11",
+    "page": 4
+  },
+  {
+    "id": "12143",
+    "name": "Digital Art/Graphic Design Production",
+    "department": "Career Technical Education",
+    "grades": "10",
+    "page": 4
+  },
+  {
+    "id": "12157",
+    "name": "Digital Media Arts I",
+    "department": "Career Technical Education",
+    "grades": "10",
+    "page": 4
+  },
+  {
+    "id": "12158",
+    "name": "Digital Media Arts II",
+    "department": "Career Technical Education",
+    "grades": "10-11",
+    "page": 5
+  },
+  {
+    "id": "12346",
+    "name": "Engineering Design A",
+    "department": "Career Technical Education",
+    "grades": "10-11",
+    "page": 5
+  },
+  {
+    "id": "12347",
+    "name": "Engineering Design B",
+    "department": "Career Technical Education",
+    "grades": "10-12",
+    "page": 5
+  },
+  {
+    "id": "12355",
+    "name": "Engineering Technology",
+    "department": "Career Technical Education",
+    "grades": "10",
+    "page": 5
+  },
+  {
+    "id": "12505",
+    "name": "Entrepreneurship I",
+    "department": "Career Technical Education",
+    "grades": "10",
+    "page": 6
+  },
+  {
+    "id": "12504",
+    "name": "Entrepreneurship: Turning Risk Into Success",
+    "department": "Career Technical Education",
+    "grades": "10-12",
+    "page": 6
+  },
+  {
+    "id": "12137",
+    "name": "Exploring Computer Science",
+    "department": "Career Technical Education",
+    "grades": "10",
+    "page": 6
+  },
+  {
+    "id": "12500",
+    "name": "General Business",
+    "department": "Career Technical Education",
+    "grades": "09-12",
+    "page": 6
+  },
+  {
+    "id": "12102",
+    "name": "Machine Learning Honors",
+    "department": "Career Technical Education",
+    "grades": "12",
+    "page": 7
+  },
+  {
+    "id": "12344",
+    "name": "Principles of Engineering A",
+    "department": "Career Technical Education",
+    "grades": "10-12",
+    "page": 7
+  },
+  {
+    "id": "12345",
+    "name": "Principles of Engineering B",
+    "department": "Career Technical Education",
+    "grades": "10-12",
+    "page": 7
+  },
+  {
+    "id": "12121",
+    "name": "Robotics",
+    "department": "Career Technical Education",
+    "grades": "10-12",
+    "page": 7
+  },
+  {
+    "id": "14010",
+    "name": "Advocacy 10",
+    "department": "Electives",
+    "grades": "10",
+    "page": 8
+  },
+  {
+    "id": "14011",
+    "name": "Advocacy 11",
+    "department": "Electives",
+    "grades": "11",
+    "page": 8
+  },
+  {
+    "id": "14012",
+    "name": "Advocacy 12",
+    "department": "Electives",
+    "grades": "12",
+    "page": 8
+  },
+  {
+    "id": "14009",
+    "name": "Advocacy 9",
+    "department": "Electives",
+    "grades": "09",
+    "page": 8
+  },
+  {
+    "id": "14013",
+    "name": "Advocacy Multiple Grade Levels",
+    "department": "Electives",
+    "grades": "09-12",
+    "page": 8
+  },
+  {
+    "id": "07537",
+    "name": "AP Seminar",
+    "department": "Electives",
+    "grades": "11",
+    "page": 9
+  },
+  {
+    "id": "09010",
+    "name": "AVID 10",
+    "department": "Electives",
+    "grades": "10",
+    "page": 9
+  },
+  {
+    "id": "09011",
+    "name": "AVID 11",
+    "department": "Electives",
+    "grades": "11",
+    "page": 9
+  },
+  {
+    "id": "09009",
+    "name": "AVID 9",
+    "department": "Electives",
+    "grades": "09",
+    "page": 9
+  },
+  {
+    "id": "09012",
+    "name": "AVID Senior Seminar",
+    "department": "Electives",
+    "grades": "12",
+    "page": 9
+  },
+  {
+    "id": "09014",
+    "name": "AVID Tutor",
+    "department": "Electives",
+    "grades": "10-12",
+    "page": 10
+  },
+  {
+    "id": "07576",
+    "name": "Computer Science and Robotics for Beginners",
+    "department": "Electives",
+    "grades": "09-12",
+    "page": 10
+  },
+  {
+    "id": "07006",
+    "name": "CTE Internship",
+    "department": "Electives",
+    "grades": "11-12",
+    "page": 10
+  },
+  {
+    "id": "07001",
+    "name": "Driver Education",
+    "department": "Electives",
+    "grades": "10-12",
+    "page": 10
+  },
+  {
+    "id": "07512",
+    "name": "Government and Leadership",
+    "department": "Electives",
+    "grades": "09-12",
+    "page": 11
+  },
+  {
+    "id": "07529",
+    "name": "Link Crew",
+    "department": "Electives",
+    "grades": "10-12",
+    "page": 11
+  },
+  {
+    "id": "07577",
+    "name": "Makerspace: Introduction to Design and Build",
+    "department": "Electives",
+    "grades": "09-12",
+    "page": 11
+  },
+  {
+    "id": "07508",
+    "name": "Office Assistant",
+    "department": "Electives",
+    "grades": "11-12",
+    "page": 11
+  },
+  {
+    "id": "07525",
+    "name": "PE P.A.L.S.",
+    "department": "Electives",
+    "grades": "09-12",
+    "page": 12
+  },
+  {
+    "id": "07506",
+    "name": "Peer Tutor",
+    "department": "Electives",
+    "grades": "11-12",
+    "page": 12
+  },
+  {
+    "id": "07511",
+    "name": "Student Leadership Development",
+    "department": "Electives",
+    "grades": "09-12",
+    "page": 12
+  },
+  {
+    "id": "07509",
+    "name": "Teacher Assistant",
+    "department": "Electives",
+    "grades": "11-12",
+    "page": 12
+  },
+  {
+    "id": "07005",
+    "name": "Work Experience: CTE",
+    "department": "Electives",
+    "grades": "09-12",
+    "page": 12
+  },
+  {
+    "id": "02240",
+    "name": "AP English 11: Language & Composition",
+    "department": "English",
+    "grades": "11",
+    "page": 13
+  },
+  {
+    "id": "02340",
+    "name": "AP English 12: Literature & Composition",
+    "department": "English",
+    "grades": "12",
+    "page": 13
+  },
+  {
+    "id": "02711",
+    "name": "College and Career Writing I",
+    "department": "English",
+    "grades": "09-12",
+    "page": 13
+  },
+  {
+    "id": "02681",
+    "name": "Countdown to College/SAT Prep Survey",
+    "department": "English",
+    "grades": "09-12",
+    "page": 13
+  },
+  {
+    "id": "02671",
+    "name": "Creative Writing I",
+    "department": "English",
+    "grades": "10-12",
+    "page": 14
+  },
+  {
+    "id": "02602",
+    "name": "Developing Happiness, Gratitude, and Resiliency",
+    "department": "English",
+    "grades": "10-12",
+    "page": 14
+  },
+  {
+    "id": "02802",
+    "name": "EL English Intensive Course I",
+    "department": "English",
+    "grades": "09-12",
+    "page": 14
+  },
+  {
+    "id": "02803",
+    "name": "EL English Intensive Course II",
+    "department": "English",
+    "grades": "09-12",
+    "page": 14
+  },
+  {
+    "id": "02804",
+    "name": "EL English Intensive Course III",
+    "department": "English",
+    "grades": "09-12",
+    "page": 15
+  },
+  {
+    "id": "02805",
+    "name": "EL English Intensive Course IV",
+    "department": "English",
+    "grades": "09-12",
+    "page": 15
+  },
+  {
+    "id": "02860",
+    "name": "EL Language Lab",
+    "department": "English",
+    "grades": "09-12",
+    "page": 15
+  },
+  {
+    "id": "02100",
+    "name": "English 10",
+    "department": "English",
+    "grades": "10-12",
+    "page": 16
+  },
+  {
+    "id": "02130",
+    "name": "English 10 Honors",
+    "department": "English",
+    "grades": "10",
+    "page": 16
+  },
+  {
+    "id": "02200",
+    "name": "English 11",
+    "department": "English",
+    "grades": "11-12",
+    "page": 16
+  },
+  {
+    "id": "02300",
+    "name": "English 12",
+    "department": "English",
+    "grades": "12",
+    "page": 16
+  },
+  {
+    "id": "02000",
+    "name": "English 9",
+    "department": "English",
+    "grades": "09-12",
+    "page": 17
+  },
+  {
+    "id": "02030",
+    "name": "English 9 Honors",
+    "department": "English",
+    "grades": "09",
+    "page": 17
+  },
+  {
+    "id": "02695",
+    "name": "Film as Literature I",
+    "department": "English",
+    "grades": "10-12",
+    "page": 17
+  },
+  {
+    "id": "02610",
+    "name": "Literacy Enrichment 10",
+    "department": "English",
+    "grades": "10-12",
+    "page": 17
+  },
+  {
+    "id": "02609",
+    "name": "Literacy Enrichment 9",
+    "department": "English",
+    "grades": "09-12",
+    "page": 18
+  },
+  {
+    "id": "02631",
+    "name": "Literary Publications I",
+    "department": "English",
+    "grades": "09-12",
+    "page": 18
+  },
+  {
+    "id": "02620",
+    "name": "Literature Studies",
+    "department": "English",
+    "grades": "09-12",
+    "page": 18
+  },
+  {
+    "id": "02690",
+    "name": "Mythology",
+    "department": "English",
+    "grades": "09-12",
+    "page": 18
+  },
+  {
+    "id": "02691",
+    "name": "Mythology Survey",
+    "department": "English",
+    "grades": "09-12",
+    "page": 19
+  },
+  {
+    "id": "02641",
+    "name": "Public Speaking I",
+    "department": "English",
+    "grades": "09-12",
+    "page": 19
+  },
+  {
+    "id": "02635",
+    "name": "Yearbook",
+    "department": "English",
+    "grades": "09-12",
+    "page": 19
+  },
+  {
+    "id": "15000",
+    "name": "Health",
+    "department": "Health",
+    "grades": "09-12",
+    "page": 20
+  },
+  {
+    "id": "01310",
+    "name": "American Government",
+    "department": "History/Social Science",
+    "grades": "12",
+    "page": 21
+  },
+  {
+    "id": "01629",
+    "name": "AP Government and Politics Comparative",
+    "department": "History/Social Science",
+    "grades": "09-12",
+    "page": 21
+  },
+  {
+    "id": "01330",
+    "name": "AP Government and Politics United States",
+    "department": "History/Social Science",
+    "grades": "12",
+    "page": 21
+  },
+  {
+    "id": "01440",
+    "name": "AP Macroeconomics",
+    "department": "History/Social Science",
+    "grades": "12",
+    "page": 21
+  },
+  {
+    "id": "01430",
+    "name": "AP Microeconomics",
+    "department": "History/Social Science",
+    "grades": "12",
+    "page": 22
+  },
+  {
+    "id": "01620",
+    "name": "AP Psychology",
+    "department": "History/Social Science",
+    "grades": "10-12",
+    "page": 22
+  },
+  {
+    "id": "01230",
+    "name": "AP US History",
+    "department": "History/Social Science",
+    "grades": "11-12",
+    "page": 22
+  },
+  {
+    "id": "01130",
+    "name": "AP World History",
+    "department": "History/Social Science",
+    "grades": "10-12",
+    "page": 22
+  },
+  {
+    "id": "01420",
+    "name": "Economics",
+    "department": "History/Social Science",
+    "grades": "12",
+    "page": 22
+  },
+  {
+    "id": "01850",
+    "name": "Economics, Newcomer EL",
+    "department": "History/Social Science",
+    "grades": "11-12",
+    "page": 23
+  },
+  {
+    "id": "01627",
+    "name": "Ethnic Studies",
+    "department": "History/Social Science",
+    "grades": "09-12",
+    "page": 23
+  },
+  {
+    "id": "01609",
+    "name": "International Relations",
+    "department": "History/Social Science",
+    "grades": "09-12",
+    "page": 23
+  },
+  {
+    "id": "01601",
+    "name": "Psychology I",
+    "department": "History/Social Science",
+    "grades": "10-12",
+    "page": 23
+  },
+  {
+    "id": "01602",
+    "name": "Psychology II",
+    "department": "History/Social Science",
+    "grades": "10-12",
+    "page": 24
+  },
+  {
+    "id": "01622",
+    "name": "Psychology II Survey",
+    "department": "History/Social Science",
+    "grades": "10-12",
+    "page": 24
+  },
+  {
+    "id": "01617",
+    "name": "Service Learning",
+    "department": "History/Social Science",
+    "grades": "11-12",
+    "page": 24
+  },
+  {
+    "id": "01615",
+    "name": "Sociology",
+    "department": "History/Social Science",
+    "grades": "11-12",
+    "page": 24
+  },
+  {
+    "id": "01591",
+    "name": "Soundtrack of Modern American History",
+    "department": "History/Social Science",
+    "grades": "11-12",
+    "page": 24
+  },
+  {
+    "id": "01592",
+    "name": "Soundtrack of Modern American History Survey",
+    "department": "History/Social Science",
+    "grades": "09-12",
+    "page": 25
+  },
+  {
+    "id": "01623",
+    "name": "Sports Psychology",
+    "department": "History/Social Science",
+    "grades": "09-12",
+    "page": 25
+  },
+  {
+    "id": "01624",
+    "name": "Sports Psychology Survey",
+    "department": "History/Social Science",
+    "grades": "09-12",
+    "page": 25
+  },
+  {
+    "id": "01210",
+    "name": "US History",
+    "department": "History/Social Science",
+    "grades": "11-12",
+    "page": 25
+  },
+  {
+    "id": "01830",
+    "name": "US History, Newcomer EL",
+    "department": "History/Social Science",
+    "grades": "11-12",
+    "page": 26
+  },
+  {
+    "id": "01607",
+    "name": "Women's Studies",
+    "department": "History/Social Science",
+    "grades": "09-12",
+    "page": 26
+  },
+  {
+    "id": "01010",
+    "name": "World Geography",
+    "department": "History/Social Science",
+    "grades": "09-12",
+    "page": 26
+  },
+  {
+    "id": "01110",
+    "name": "World History",
+    "department": "History/Social Science",
+    "grades": "10-12",
+    "page": 26
+  },
+  {
+    "id": "01820",
+    "name": "World History, Newcomer EL",
+    "department": "History/Social Science",
+    "grades": "10-12",
+    "page": 27
+  },
+  {
+    "id": "01611",
+    "name": "You and the Law",
+    "department": "History/Social Science",
+    "grades": "09-12",
+    "page": 27
+  },
+  {
+    "id": "03071",
+    "name": "Advanced Math Lab",
+    "department": "Mathematics",
+    "grades": "10-12",
+    "page": 28
+  },
+  {
+    "id": "03046",
+    "name": "Advanced Mathematics, Introduction To",
+    "department": "Mathematics",
+    "grades": "12",
+    "page": 28
+  },
+  {
+    "id": "03050",
+    "name": "AP Calculus AB",
+    "department": "Mathematics",
+    "grades": "09-12",
+    "page": 28
+  },
+  {
+    "id": "03055",
+    "name": "AP Calculus BC",
+    "department": "Mathematics",
+    "grades": "09-12",
+    "page": 28
+  },
+  {
+    "id": "03073",
+    "name": "AP Calculus Lab",
+    "department": "Mathematics",
+    "grades": "11-12",
+    "page": 29
+  },
+  {
+    "id": "03058",
+    "name": "AP Statistics",
+    "department": "Mathematics",
+    "grades": "11-12",
+    "page": 29
+  },
+  {
+    "id": "03019",
+    "name": "Applied Mathematics",
+    "department": "Mathematics",
+    "grades": "09-12",
+    "page": 29
+  },
+  {
+    "id": "03663",
+    "name": "Financial Literacy",
+    "department": "Mathematics",
+    "grades": "12",
+    "page": 29
+  },
+  {
+    "id": "03070",
+    "name": "Math Lab I-III",
+    "department": "Mathematics",
+    "grades": "09-12",
+    "page": 30
+  },
+  {
+    "id": "03015",
+    "name": "Mathematics I",
+    "department": "Mathematics",
+    "grades": "08-12",
+    "page": 30
+  },
+  {
+    "id": "03101",
+    "name": "Mathematics I A, Part 1",
+    "department": "Mathematics",
+    "grades": "09-12",
+    "page": 30
+  },
+  {
+    "id": "03102",
+    "name": "Mathematics I A, Part 2",
+    "department": "Mathematics",
+    "grades": "09-12",
+    "page": 30
+  },
+  {
+    "id": "03103",
+    "name": "Mathematics I B, Part 1",
+    "department": "Mathematics",
+    "grades": "09-12",
+    "page": 31
+  },
+  {
+    "id": "03104",
+    "name": "Mathematics I B, Part 2",
+    "department": "Mathematics",
+    "grades": "09-12",
+    "page": 31
+  },
+  {
+    "id": "03016",
+    "name": "Mathematics I Support",
+    "department": "Mathematics",
+    "grades": "09-12",
+    "page": 31
+  },
+  {
+    "id": "03025",
+    "name": "Mathematics II",
+    "department": "Mathematics",
+    "grades": "09-12",
+    "page": 31
+  },
+  {
+    "id": "03125",
+    "name": "Mathematics II A, Part 1",
+    "department": "Mathematics",
+    "grades": "09-12",
+    "page": 32
+  },
+  {
+    "id": "03126",
+    "name": "Mathematics II A, Part 2",
+    "department": "Mathematics",
+    "grades": "09-12",
+    "page": 32
+  },
+  {
+    "id": "03127",
+    "name": "Mathematics II B, Part 1",
+    "department": "Mathematics",
+    "grades": "09-12",
+    "page": 32
+  },
+  {
+    "id": "03128",
+    "name": "Mathematics II B, Part 2",
+    "department": "Mathematics",
+    "grades": "09-12",
+    "page": 32
+  },
+  {
+    "id": "03028",
+    "name": "Mathematics II Support",
+    "department": "Mathematics",
+    "grades": "09-12",
+    "page": 33
+  },
+  {
+    "id": "03035",
+    "name": "Mathematics III",
+    "department": "Mathematics",
+    "grades": "10-12",
+    "page": 33
+  },
+  {
+    "id": "03135",
+    "name": "Mathematics III A, Part 1",
+    "department": "Mathematics",
+    "grades": "10-12",
+    "page": 33
+  },
+  {
+    "id": "03136",
+    "name": "Mathematics III A, Part 2",
+    "department": "Mathematics",
+    "grades": "10-12",
+    "page": 33
+  },
+  {
+    "id": "03137",
+    "name": "Mathematics III B, Part 1",
+    "department": "Mathematics",
+    "grades": "10-12",
+    "page": 34
+  },
+  {
+    "id": "03138",
+    "name": "Mathematics III B, Part 2",
+    "department": "Mathematics",
+    "grades": "10-12",
+    "page": 34
+  },
+  {
+    "id": "03036",
+    "name": "Mathematics III Honors",
+    "department": "Mathematics",
+    "grades": "09-12",
+    "page": 34
+  },
+  {
+    "id": "03038",
+    "name": "Mathematics III/Pre-Calculus Accelerated Honors",
+    "department": "Mathematics",
+    "grades": "10-12",
+    "page": 34
+  },
+  {
+    "id": "03810",
+    "name": "Newcomer Mathematics I",
+    "department": "Mathematics",
+    "grades": "09-12",
+    "page": 35
+  },
+  {
+    "id": "03040",
+    "name": "Pre-Calculus",
+    "department": "Mathematics",
+    "grades": "09-12",
+    "page": 35
+  },
+  {
+    "id": "03041",
+    "name": "Pre-Calculus Honors",
+    "department": "Mathematics",
+    "grades": "10-12",
+    "page": 35
+  },
+  {
+    "id": "03068",
+    "name": "Probability and Statistics",
+    "department": "Mathematics",
+    "grades": "10-12",
+    "page": 35
+  },
+  {
+    "id": "08671",
+    "name": "Aerobics",
+    "department": "Physical Education",
+    "grades": "10-12",
+    "page": 36
+  },
+  {
+    "id": "08682",
+    "name": "Athletic Conditioning and Strength Training",
+    "department": "Physical Education",
+    "grades": "09-12",
+    "page": 36
+  },
+  {
+    "id": "08035",
+    "name": "PE Contract Course I and/or Course II",
+    "department": "Physical Education",
+    "grades": "09-12",
+    "page": 36
+  },
+  {
+    "id": "08020",
+    "name": "Physical Education, Course I",
+    "department": "Physical Education",
+    "grades": "09-12",
+    "page": 37
+  },
+  {
+    "id": "08030",
+    "name": "Physical Education, Course II",
+    "department": "Physical Education",
+    "grades": "09-12",
+    "page": 37
+  },
+  {
+    "id": "08619",
+    "name": "Team Sports, Introduction to",
+    "department": "Physical Education",
+    "grades": "10-12",
+    "page": 37
+  },
+  {
+    "id": "08675",
+    "name": "Weight Training, Advanced",
+    "department": "Physical Education",
+    "grades": "10-12",
+    "page": 38
+  },
+  {
+    "id": "08670",
+    "name": "Weight Training, Beginning",
+    "department": "Physical Education",
+    "grades": "09-12",
+    "page": 38
+  },
+  {
+    "id": "08630",
+    "name": "Yoga, Introduction to",
+    "department": "Physical Education",
+    "grades": "10-12",
+    "page": 38
+  },
+  {
+    "id": "04109",
+    "name": "AP Biology",
+    "department": "Science",
+    "grades": "11-12",
+    "page": 39
+  },
+  {
+    "id": "04209",
+    "name": "AP Chemistry",
+    "department": "Science",
+    "grades": "10-12",
+    "page": 39
+  },
+  {
+    "id": "04639",
+    "name": "AP Environmental Science",
+    "department": "Science",
+    "grades": "11-12",
+    "page": 39
+  },
+  {
+    "id": "04311",
+    "name": "AP Physics I",
+    "department": "Science",
+    "grades": "10-12",
+    "page": 39
+  },
+  {
+    "id": "04312",
+    "name": "AP Physics II",
+    "department": "Science",
+    "grades": "11-12",
+    "page": 40
+  },
+  {
+    "id": "04615",
+    "name": "Astronomy Survey",
+    "department": "Science",
+    "grades": "09-12",
+    "page": 40
+  },
+  {
+    "id": "04104",
+    "name": "Biology of the Living Earth",
+    "department": "Science",
+    "grades": "09-12",
+    "page": 40
+  },
+  {
+    "id": "04204",
+    "name": "Chemistry in the Earth System",
+    "department": "Science",
+    "grades": "10-12",
+    "page": 40
+  },
+  {
+    "id": "04620",
+    "name": "Criminalistics",
+    "department": "Science",
+    "grades": "11-12",
+    "page": 40
+  },
+  {
+    "id": "04643",
+    "name": "Emerging & Re-Emerging Infectious Diseases",
+    "department": "Science",
+    "grades": "10-12",
+    "page": 41
+  },
+  {
+    "id": "04304",
+    "name": "Physics of the Universe",
+    "department": "Science",
+    "grades": "10-12",
+    "page": 41
+  },
+  {
+    "id": "04690",
+    "name": "Physiology",
+    "department": "Science",
+    "grades": "10-12",
+    "page": 41
+  },
+  {
+    "id": "06050",
+    "name": "AP Studio Art: 2-D Design",
+    "department": "Visual/Performing Arts",
+    "grades": "10-12",
+    "page": 42
+  },
+  {
+    "id": "06051",
+    "name": "AP Studio Art: 3-D Design",
+    "department": "Visual/Performing Arts",
+    "grades": "10-12",
+    "page": 42
+  },
+  {
+    "id": "06060",
+    "name": "AP Studio Art: Drawing",
+    "department": "Visual/Performing Arts",
+    "grades": "10-12",
+    "page": 42
+  },
+  {
+    "id": "06010",
+    "name": "Art I",
+    "department": "Visual/Performing Arts",
+    "grades": "09-12",
+    "page": 42
+  },
+  {
+    "id": "06020",
+    "name": "Art II",
+    "department": "Visual/Performing Arts",
+    "grades": "10-12",
+    "page": 43
+  },
+  {
+    "id": "06030",
+    "name": "Art III",
+    "department": "Visual/Performing Arts",
+    "grades": "10-12",
+    "page": 43
+  },
+  {
+    "id": "06009",
+    "name": "Arts Internship",
+    "department": "Visual/Performing Arts",
+    "grades": "10-12",
+    "page": 43
+  },
+  {
+    "id": "06325",
+    "name": "Band, Advanced",
+    "department": "Visual/Performing Arts",
+    "grades": "10-12",
+    "page": 43
+  },
+  {
+    "id": "06327",
+    "name": "Band, Advanced Honors",
+    "department": "Visual/Performing Arts",
+    "grades": "10-12",
+    "page": 44
+  },
+  {
+    "id": "06321",
+    "name": "Band, Intermediate",
+    "department": "Visual/Performing Arts",
+    "grades": "09-12",
+    "page": 44
+  },
+  {
+    "id": "06326",
+    "name": "Band, Intermediate, Honors",
+    "department": "Visual/Performing Arts",
+    "grades": "10-12",
+    "page": 44
+  },
+  {
+    "id": "06322",
+    "name": "Band, Intro to Marching/Concert",
+    "department": "Visual/Performing Arts",
+    "grades": "09-12",
+    "page": 44
+  },
+  {
+    "id": "06331",
+    "name": "Band, Jazz",
+    "department": "Visual/Performing Arts",
+    "grades": "09-12",
+    "page": 45
+  },
+  {
+    "id": "06324",
+    "name": "Band, Marching Auxiliaries",
+    "department": "Visual/Performing Arts",
+    "grades": "09-12",
+    "page": 45
+  },
+  {
+    "id": "06323",
+    "name": "Band, Marching/Concert",
+    "department": "Visual/Performing Arts",
+    "grades": "09-12",
+    "page": 45
+  },
+  {
+    "id": "06110",
+    "name": "Ceramics I",
+    "department": "Visual/Performing Arts",
+    "grades": "09-12",
+    "page": 45
+  },
+  {
+    "id": "06120",
+    "name": "Ceramics II",
+    "department": "Visual/Performing Arts",
+    "grades": "10-12",
+    "page": 45
+  },
+  {
+    "id": "06130",
+    "name": "Ceramics III",
+    "department": "Visual/Performing Arts",
+    "grades": "10-12",
+    "page": 46
+  },
+  {
+    "id": "06140",
+    "name": "Ceramics IV",
+    "department": "Visual/Performing Arts",
+    "grades": "11-12",
+    "page": 46
+  },
+  {
+    "id": "06351",
+    "name": "Choir, Concert",
+    "department": "Visual/Performing Arts",
+    "grades": "09-12",
+    "page": 46
+  },
+  {
+    "id": "06352",
+    "name": "Choir, Treble",
+    "department": "Visual/Performing Arts",
+    "grades": "09-12",
+    "page": 46
+  },
+  {
+    "id": "06613",
+    "name": "Computers and Graphic Design",
+    "department": "Visual/Performing Arts",
+    "grades": "09-12",
+    "page": 47
+  },
+  {
+    "id": "06476",
+    "name": "Dance Company, Apprentice Honors",
+    "department": "Visual/Performing Arts",
+    "grades": "09-12",
+    "page": 47
+  },
+  {
+    "id": "06474",
+    "name": "Dance Company, Introduction to",
+    "department": "Visual/Performing Arts",
+    "grades": "09-12",
+    "page": 47
+  },
+  {
+    "id": "06478",
+    "name": "Dance Company, Principal Honors",
+    "department": "Visual/Performing Arts",
+    "grades": "09-12",
+    "page": 47
+  },
+  {
+    "id": "06465",
+    "name": "Dance I, Beginning",
+    "department": "Visual/Performing Arts",
+    "grades": "09-12",
+    "page": 48
+  },
+  {
+    "id": "06440",
+    "name": "Drama Production I and II/Stagecraft",
+    "department": "Visual/Performing Arts",
+    "grades": "10-12",
+    "page": 48
+  },
+  {
+    "id": "06312",
+    "name": "Drumming",
+    "department": "Visual/Performing Arts",
+    "grades": "09-12",
+    "page": 48
+  },
+  {
+    "id": "06310",
+    "name": "Guitar Workshop I",
+    "department": "Visual/Performing Arts",
+    "grades": "09-12",
+    "page": 48
+  },
+  {
+    "id": "06800",
+    "name": "Intermediate Band Mini",
+    "department": "Visual/Performing Arts",
+    "grades": "09-12",
+    "page": 48
+  },
+  {
+    "id": "06469",
+    "name": "Introduction to Hip Hop Dance",
+    "department": "Visual/Performing Arts",
+    "grades": "09-12",
+    "page": 49
+  },
+  {
+    "id": "06801",
+    "name": "Introduction to Marching/Concert Band Mini",
+    "department": "Visual/Performing Arts",
+    "grades": "09-12",
+    "page": 49
+  },
+  {
+    "id": "06802",
+    "name": "Marching/Concert Band Mini",
+    "department": "Visual/Performing Arts",
+    "grades": "09-12",
+    "page": 49
+  },
+  {
+    "id": "06210",
+    "name": "Photography I",
+    "department": "Visual/Performing Arts",
+    "grades": "09-12",
+    "page": 49
+  },
+  {
+    "id": "06220",
+    "name": "Photography II",
+    "department": "Visual/Performing Arts",
+    "grades": "10-12",
+    "page": 50
+  },
+  {
+    "id": "06230",
+    "name": "Photography III",
+    "department": "Visual/Performing Arts",
+    "grades": "11-12",
+    "page": 50
+  },
+  {
+    "id": "06313",
+    "name": "Piano Lab",
+    "department": "Visual/Performing Arts",
+    "grades": "09-12",
+    "page": 50
+  },
+  {
+    "id": "06804",
+    "name": "Piano Survey",
+    "department": "Visual/Performing Arts",
+    "grades": "09-12",
+    "page": 50
+  },
+  {
+    "id": "06410",
+    "name": "Theatre I",
+    "department": "Visual/Performing Arts",
+    "grades": "09-12",
+    "page": 50
+  },
+  {
+    "id": "06413",
+    "name": "Theatre, Advanced Ensemble Honors",
+    "department": "Visual/Performing Arts",
+    "grades": "10-12",
+    "page": 51
+  },
+  {
+    "id": "06435",
+    "name": "Theatre, Advanced Honors",
+    "department": "Visual/Performing Arts",
+    "grades": "11-12",
+    "page": 51
+  },
+  {
+    "id": "06415",
+    "name": "Theatre, Advanced Musical Theater Honors",
+    "department": "Visual/Performing Arts",
+    "grades": "10-12",
+    "page": 51
+  },
+  {
+    "id": "06417",
+    "name": "Theatre, Advanced Technical Theatre Honors",
+    "department": "Visual/Performing Arts",
+    "grades": "10-12",
+    "page": 52
+  },
+  {
+    "id": "06354",
+    "name": "Vocal Ensemble",
+    "department": "Visual/Performing Arts",
+    "grades": "09-12",
+    "page": 52
+  },
+  {
+    "id": "06803",
+    "name": "Vocal Ensemble Mini",
+    "department": "Visual/Performing Arts",
+    "grades": "09-12",
+    "page": 52
+  },
+  {
+    "id": "05150",
+    "name": "AP French Language and Culture",
+    "department": "World Language",
+    "grades": "11-12",
+    "page": 53
+  },
+  {
+    "id": "05350",
+    "name": "AP Japanese Language and Culture",
+    "department": "World Language",
+    "grades": "11-12",
+    "page": 53
+  },
+  {
+    "id": "05046",
+    "name": "AP Spanish Language and Culture",
+    "department": "World Language",
+    "grades": "11-12",
+    "page": 53
+  },
+  {
+    "id": "05110",
+    "name": "French I",
+    "department": "World Language",
+    "grades": "07-12",
+    "page": 53
+  },
+  {
+    "id": "05120",
+    "name": "French II",
+    "department": "World Language",
+    "grades": "08-12",
+    "page": 54
+  },
+  {
+    "id": "05130",
+    "name": "French III",
+    "department": "World Language",
+    "grades": "09-12",
+    "page": 54
+  },
+  {
+    "id": "05140",
+    "name": "French IV",
+    "department": "World Language",
+    "grades": "10-12",
+    "page": 54
+  },
+  {
+    "id": "05310",
+    "name": "Japanese I",
+    "department": "World Language",
+    "grades": "07-12",
+    "page": 54
+  },
+  {
+    "id": "05320",
+    "name": "Japanese II",
+    "department": "World Language",
+    "grades": "08-12",
+    "page": 54
+  },
+  {
+    "id": "05330",
+    "name": "Japanese III",
+    "department": "World Language",
+    "grades": "09-12",
+    "page": 55
+  },
+  {
+    "id": "05010",
+    "name": "Spanish I",
+    "department": "World Language",
+    "grades": "07-12",
+    "page": 55
+  },
+  {
+    "id": "05020",
+    "name": "Spanish II",
+    "department": "World Language",
+    "grades": "08-12",
+    "page": 55
+  },
+  {
+    "id": "05030",
+    "name": "Spanish III",
+    "department": "World Language",
+    "grades": "09-12",
+    "page": 55
+  },
+  {
+    "id": "05040",
+    "name": "Spanish IV",
+    "department": "World Language",
+    "grades": "10-12",
+    "page": 55
+  }
+]

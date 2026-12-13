@@ -1,20 +1,28 @@
 import '@tanstack/react-start/server-only'
 
-import type { ItemContent } from '../access'
-import type { Item } from '../library'
+import { BUNDLES } from '../curriculum/catalog'
+import type { Lesson } from '../curriculum/types'
+import { renderLessonHtml } from './rich'
 
 /**
- * The study content of each library item. Server only: the `.server.ts` name and the marker import above make
- * the build fail if anything in the browser bundle imports this file. Load it only after an access check.
+ * Lesson bodies, answers and explanations. Server only: the `.server.ts` name and the marker import make the build
+ * fail if browser code imports this file, and each lesson JSON is its own lazy server chunk. Call only after an
+ * access check. Only lessons in the published manifest (bundles.json) are served; drafts never leave the server.
  */
-export function itemContent(item: Item): ItemContent {
-  return {
-    heading: item.title,
-    intro: item.description,
-    outline:
-      item.kind === 'Practice test'
-        ? ['Full-length timed and untimed modes', 'Instant feedback with an explanation for every answer', 'Shuffled retakes and retry-only-your-misses']
-        : ['One topic per page, in plain language', 'Diagrams and worked examples', 'Common test traps flagged'],
-    note: 'Content coming soon. Your unlock is saved to your Whop account, so it will be here when this item goes live.',
+const files = import.meta.glob<Lesson>('./lessons/**/*.json', { import: 'default' })
+const loaders = new Map(Object.entries(files).map(([path, load]) => [path.slice(path.lastIndexOf('/') + 1, -5), load]))
+const published = new Set(BUNDLES.map((b) => b.slug))
+const rendered = new Map<string, Promise<Lesson>>()
+
+/** The rendered lesson (rich text and math already turned into safe HTML/MathML). */
+export function lessonContent(slug: string): Promise<Lesson> {
+  const load = published.has(slug) ? loaders.get(slug) : undefined
+  if (!load) return Promise.reject(new Error('Study content unavailable'))
+  let lesson = rendered.get(slug)
+  if (!lesson) {
+    lesson = load().then(renderLessonHtml)
+    lesson.catch(() => rendered.delete(slug))
+    rendered.set(slug, lesson)
   }
+  return lesson
 }

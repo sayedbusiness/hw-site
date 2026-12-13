@@ -9,12 +9,15 @@ export type CheckoutPanelProps = {
   email: string | null
   theme: 'light' | 'dark'
   onPaid: (paymentId: string) => void
+  /** 'community' sells the membership from this topic's page instead of the topic itself. */
+  purpose?: 'item' | 'community'
 }
 
 /** Whop's embedded checkout for one library item. Browser only: load it with React.lazy. */
-export default function CheckoutPanel({ planId, slug, userId, email, theme, onPaid }: CheckoutPanelProps) {
+export default function CheckoutPanel({ planId, slug, userId, email, theme, onPaid, purpose = 'item' }: CheckoutPanelProps) {
   const elements = useMemo(() => loadWhop(), [])
-  const returnUrl = `${window.location.origin}/library/${slug}?purchase=1`
+  const community = purpose === 'community'
+  const returnUrl = `${window.location.origin}/library/${slug}?${community ? 'joined' : 'purchase'}=1`
 
   return (
     <WhopElements
@@ -24,7 +27,9 @@ export default function CheckoutPanel({ planId, slug, userId, email, theme, onPa
       <Checkout
         plan={planId}
         returnUrl={returnUrl}
-        metadata={{ item_slug: slug, whop_user_id: userId }}
+        metadata={
+          community ? { purpose: 'community', for_item: slug, whop_user_id: userId } : { item_slug: slug, whop_user_id: userId }
+        }
         onComplete={(result) => {
           if (result.result === 'payment') onPaid(result.paymentId)
         }}

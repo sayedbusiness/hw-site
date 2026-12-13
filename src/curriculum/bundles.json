@@ -1,0 +1,495 @@
+[
+  {
+    "slug": "bio-cell-cycle",
+    "title": "The cell cycle, mitosis and cancer",
+    "description": "How and why cells divide: the cell cycle and interphase, the phases of mitosis and cytokinesis, estimating how long each phase lasts from cell counts, the checkpoints that control division, and how cancer develops when that control fails.",
+    "department": "Science",
+    "subject": "Biology",
+    "courseIds": [
+      "04104",
+      "04109"
+    ],
+    "unit": "Structure, function and growth",
+    "format": "topic",
+    "objectives": [
+      "Explain why cells divide and why cell size is limited",
+      "Describe the stages of the cell cycle and track the number of chromosomes and DNA molecules through it",
+      "Identify the phases of mitosis and compare cytokinesis in plant and animal cells",
+      "Calculate a mitotic index and estimate the length of each phase from cell counts",
+      "Explain how checkpoints control the cycle and how mutations that disable them can lead to cancer"
+    ],
+    "prerequisites": [
+      "Cell structure: the nucleus, membrane and cell wall (see Cell structure and organelles)",
+      "DNA carries the cell's genetic instructions"
+    ],
+    "sections": [
+      {
+        "id": "why-divide",
+        "title": "Why cells divide"
+      },
+      {
+        "id": "interphase",
+        "title": "The cell cycle and interphase"
+      },
+      {
+        "id": "mitosis",
+        "title": "Mitosis and cytokinesis"
+      },
+      {
+        "id": "phase-data",
+        "title": "Data: how long does each phase last?"
+      },
+      {
+        "id": "checkpoints",
+        "title": "Checkpoints: controlling the cycle"
+      },
+      {
+        "id": "cancer",
+        "title": "Cancer: when division escapes control"
+      }
+    ],
+    "questionCount": 29,
+    "questionMix": {
+      "foundation": 7,
+      "application": 11,
+      "reasoning": 11,
+      "written": 3
+    },
+    "readingMinutes": 26,
+    "words": 2858
+  },
+  {
+    "slug": "bio-cell-structure",
+    "title": "Cell structure and organelles",
+    "description": "What cells are and how their parts work together: the cell theory, prokaryotic and eukaryotic cells, the jobs of the organelles, plant and animal cells, and how microscopes and scale reveal them.",
+    "department": "Science",
+    "subject": "Biology",
+    "courseIds": [
+      "04104",
+      "04109"
+    ],
+    "unit": "Structure, function and growth",
+    "format": "topic",
+    "objectives": [
+      "State the three parts of the cell theory and describe the evidence behind them",
+      "Compare prokaryotic and eukaryotic cells, and plant and animal cells",
+      "Match organelles to their functions and trace how they work together to make and export a protein",
+      "Calculate magnification, actual size and surface area to volume ratio, and explain why cells are small"
+    ],
+    "prerequisites": [
+      "The main biomolecules: proteins, lipids, carbohydrates and nucleic acids",
+      "Metric units and multiplying and dividing by powers of ten"
+    ],
+    "sections": [
+      {
+        "id": "cell-theory",
+        "title": "The cell theory"
+      },
+      {
+        "id": "prokaryote-eukaryote",
+        "title": "Prokaryotic and eukaryotic cells"
+      },
+      {
+        "id": "organelles",
+        "title": "Organelles and how they work together"
+      },
+      {
+        "id": "plant-animal",
+        "title": "Plant and animal cells"
+      },
+      {
+        "id": "microscopy-scale",
+        "title": "Microscopes, magnification and scale"
+      }
+    ],
+    "questionCount": 28,
+    "questionMix": {
+      "foundation": 7,
+      "application": 10,
+      "reasoning": 11,
+      "written": 3
+    },
+    "readingMinutes": 22,
+    "words": 2391
+  },
+  {
+    "slug": "bio-cellular-respiration",
+    "title": "Cellular respiration and fermentation",
+    "description": "Follow glucose through glycolysis, the Krebs cycle and the electron transport chain, count the ATP (about 30–32, not just 36–38), and tell fermentation apart from anaerobic respiration.",
+    "department": "Science",
+    "subject": "Biology",
+    "courseIds": [
+      "04104",
+      "04109"
+    ],
+    "unit": "Energy in living systems",
+    "format": "topic",
+    "objectives": [
+      "Trace the carbon atoms and electrons of glucose to CO₂ and water, naming where each stage happens",
+      "Explain how the electron transport chain and ATP synthase use a proton gradient to make ATP",
+      "Calculate ATP yields and explain why modern estimates (about 30–32) differ from the 36–38 convention",
+      "Predict the effects of poisons, uncouplers and low oxygen on a cell's ATP supply",
+      "Distinguish fermentation from anaerobic respiration and explain what fermentation is for",
+      "Analyze respirometer and fermentation data to calculate rates and judge claims"
+    ],
+    "prerequisites": [
+      "Basic cell structure: cytoplasm, mitochondria and membranes",
+      "Atoms, molecules and balanced chemical equations",
+      "ATP as the cell's energy currency (see Enzymes, ATP and metabolism)"
+    ],
+    "sections": [
+      {
+        "id": "big-picture",
+        "title": "The big picture: energy, ATP and redox"
+      },
+      {
+        "id": "glycolysis",
+        "title": "Glycolysis: splitting glucose in the cytosol"
+      },
+      {
+        "id": "krebs-cycle",
+        "title": "Pyruvate oxidation and the Krebs cycle"
+      },
+      {
+        "id": "electron-transport",
+        "title": "The electron transport chain and chemiosmosis"
+      },
+      {
+        "id": "atp-yield",
+        "title": "How much ATP? Counting the yield"
+      },
+      {
+        "id": "fermentation",
+        "title": "Without oxygen: fermentation and anaerobic respiration"
+      }
+    ],
+    "questionCount": 32,
+    "questionMix": {
+      "foundation": 8,
+      "application": 13,
+      "reasoning": 11,
+      "written": 4
+    },
+    "readingMinutes": 38,
+    "words": 5182
+  },
+  {
+    "slug": "bio-enzymes-atp",
+    "title": "Enzymes, ATP and metabolism",
+    "description": "How cells manage energy: free energy and the laws of thermodynamics, how ATP powers cellular work, how enzymes lower activation energy, what changes their rate, and how inhibitors and feedback regulate metabolism.",
+    "department": "Science",
+    "subject": "Biology",
+    "courseIds": [
+      "04104",
+      "04109"
+    ],
+    "unit": "Energy in living systems",
+    "format": "topic",
+    "objectives": [
+      "Distinguish catabolic from anabolic pathways and classify reactions as exergonic or endergonic from ΔG",
+      "Explain why ATP hydrolysis releases energy and how cells couple it to endergonic work",
+      "Explain how enzymes lower activation energy and why each enzyme is specific to its substrate",
+      "Predict how temperature, pH and substrate concentration change the rate of an enzyme reaction",
+      "Identify competitive, noncompetitive and irreversible inhibition and feedback regulation from descriptions and data",
+      "Calculate initial rates and design a controlled enzyme experiment"
+    ],
+    "prerequisites": [
+      "Atoms, chemical bonds and balanced reactions",
+      "Proteins as chains of amino acids folded into specific shapes",
+      "Reading line graphs and data tables"
+    ],
+    "sections": [
+      {
+        "id": "energy-metabolism",
+        "title": "Energy and metabolism"
+      },
+      {
+        "id": "atp",
+        "title": "ATP: the cell's energy currency"
+      },
+      {
+        "id": "enzyme-action",
+        "title": "How enzymes speed up reactions"
+      },
+      {
+        "id": "enzyme-conditions",
+        "title": "Conditions that affect enzyme activity"
+      },
+      {
+        "id": "regulation",
+        "title": "Inhibitors and the regulation of metabolism"
+      }
+    ],
+    "questionCount": 30,
+    "questionMix": {
+      "foundation": 7,
+      "application": 11,
+      "reasoning": 12,
+      "written": 4
+    },
+    "readingMinutes": 30,
+    "words": 3966
+  },
+  {
+    "slug": "bio-final-semester-1",
+    "title": "Biology Semester 1 Final: Essentials, Ecology, Energy and Homeostasis",
+    "description": "One study guide and one 140-question practice final for Biology of the Living Earth, covering all four first-semester units in the order Franklin teaches them. Every attempt shuffles the questions and the answer choices.",
+    "department": "Science",
+    "subject": "Biology",
+    "courseIds": [
+      "04104",
+      "04109"
+    ],
+    "unit": "Semester 1 final review",
+    "format": "final",
+    "objectives": [
+      "Use the characteristics of life and the levels of organization to classify and describe living things",
+      "Design a fair experiment: write a testable hypothesis and name the independent, dependent and controlled variables and the control group",
+      "Read tables and graphs, calculate means, percent change and total magnification, and support a claim with evidence and reasoning",
+      "Trace energy and matter through food webs, energy pyramids and the carbon, nitrogen and water cycles, including the 10% rule",
+      "Explain how species interactions, limiting factors and carrying capacity shape communities and populations",
+      "Identify the four biomolecules by structure and function, and explain how enzymes and ATP make cell work possible",
+      "Compare photosynthesis, cellular respiration and fermentation: reactants, products, organelles and energy",
+      "Explain how cell structures, membrane transport and feedback loops keep an organism in homeostasis"
+    ],
+    "prerequisites": [],
+    "sections": [
+      {
+        "id": "es-life",
+        "title": "Essentials: characteristics of life and levels of organization"
+      },
+      {
+        "id": "es-method",
+        "title": "Essentials: observation, inference and experimental design"
+      },
+      {
+        "id": "es-data",
+        "title": "Essentials: data, graphs, measurement and microscopes"
+      },
+      {
+        "id": "ec-energy",
+        "title": "Ecology: ecosystems, food webs and energy pyramids"
+      },
+      {
+        "id": "ec-cycles",
+        "title": "Ecology: carbon, nitrogen and water cycles"
+      },
+      {
+        "id": "ec-interactions",
+        "title": "Ecology: species interactions, biodiversity and succession"
+      },
+      {
+        "id": "ec-populations",
+        "title": "Ecology: population growth, carrying capacity and limiting factors"
+      },
+      {
+        "id": "en-molecules",
+        "title": "Energy: biomolecules and food tests"
+      },
+      {
+        "id": "en-atp",
+        "title": "Energy: ATP and enzymes"
+      },
+      {
+        "id": "en-photo",
+        "title": "Energy: photosynthesis"
+      },
+      {
+        "id": "en-resp",
+        "title": "Energy: cellular respiration and fermentation"
+      },
+      {
+        "id": "ho-cells",
+        "title": "Homeostasis: cell structure and organelles"
+      },
+      {
+        "id": "ho-membrane",
+        "title": "Homeostasis: membranes, diffusion and osmosis"
+      },
+      {
+        "id": "ho-feedback",
+        "title": "Homeostasis: feedback loops and body systems"
+      }
+    ],
+    "questionCount": 140,
+    "questionMix": {
+      "foundation": 42,
+      "application": 56,
+      "reasoning": 42,
+      "written": 0
+    },
+    "readingMinutes": 92,
+    "words": 12829
+  },
+  {
+    "slug": "bio-membranes",
+    "title": "Membrane transport: diffusion, osmosis and active transport",
+    "description": "How the cell membrane controls what enters and leaves: the fluid mosaic model, diffusion and facilitated diffusion, osmosis and tonicity in plant and animal cells, osmosis lab data, active transport, and endocytosis and exocytosis.",
+    "department": "Science",
+    "subject": "Biology",
+    "courseIds": [
+      "04104",
+      "04109"
+    ],
+    "unit": "Structure, function and growth",
+    "format": "topic",
+    "objectives": [
+      "Describe the fluid mosaic model and predict which substances can cross the phospholipid bilayer on their own",
+      "Explain diffusion and facilitated diffusion and the factors that change their rate",
+      "Predict the direction of osmosis and the effect of hypotonic, isotonic and hypertonic solutions on plant and animal cells",
+      "Calculate percent change in mass and use osmosis lab data to estimate the solute concentration of cells",
+      "Distinguish passive transport from active transport, endocytosis and exocytosis"
+    ],
+    "prerequisites": [
+      "Cell structure: the plasma membrane, cell wall and vacuole (see Cell structure and organelles)",
+      "Concentration and percent calculations"
+    ],
+    "sections": [
+      {
+        "id": "membrane-structure",
+        "title": "The fluid mosaic membrane"
+      },
+      {
+        "id": "diffusion",
+        "title": "Diffusion and facilitated diffusion"
+      },
+      {
+        "id": "osmosis",
+        "title": "Osmosis and tonicity"
+      },
+      {
+        "id": "osmosis-lab",
+        "title": "Osmosis in the lab: potato cores and eggs"
+      },
+      {
+        "id": "active-bulk",
+        "title": "Active transport and bulk transport"
+      }
+    ],
+    "questionCount": 28,
+    "questionMix": {
+      "foundation": 7,
+      "application": 10,
+      "reasoning": 11,
+      "written": 2
+    },
+    "readingMinutes": 22,
+    "words": 2376
+  },
+  {
+    "slug": "bio-organization-homeostasis",
+    "title": "Levels of organization, body systems and homeostasis",
+    "description": "How cells build tissues, organs and organ systems that work together, and how feedback loops keep the body's internal conditions stable: negative and positive feedback, body temperature, blood glucose with insulin and glucagon, and water balance.",
+    "department": "Science",
+    "subject": "Biology",
+    "courseIds": [
+      "04104",
+      "04109"
+    ],
+    "unit": "Structure, function and growth",
+    "format": "topic",
+    "objectives": [
+      "Arrange the levels of organization from cell to organism and classify examples at each level",
+      "Describe the main body systems and explain how they interact during activities such as exercise",
+      "Identify the stimulus, sensor, control center, effector and response in a feedback loop",
+      "Distinguish negative from positive feedback and give examples of each",
+      "Explain how the body regulates temperature, blood glucose and water balance, and interpret feedback data"
+    ],
+    "prerequisites": [
+      "Cell structure and organelles",
+      "Cellular respiration in outline: glucose + oxygen → CO₂ + water + ATP"
+    ],
+    "sections": [
+      {
+        "id": "levels",
+        "title": "Levels of organization"
+      },
+      {
+        "id": "body-systems",
+        "title": "Body systems work together"
+      },
+      {
+        "id": "feedback",
+        "title": "Homeostasis and feedback loops"
+      },
+      {
+        "id": "thermoregulation",
+        "title": "Regulating body temperature"
+      },
+      {
+        "id": "glucose-water",
+        "title": "Blood glucose and water balance"
+      }
+    ],
+    "questionCount": 28,
+    "questionMix": {
+      "foundation": 7,
+      "application": 10,
+      "reasoning": 11,
+      "written": 3
+    },
+    "readingMinutes": 22,
+    "words": 2420
+  },
+  {
+    "slug": "bio-photosynthesis",
+    "title": "Photosynthesis",
+    "description": "How chloroplasts turn light, water and CO₂ into sugar: pigments, the light reactions, the Calvin cycle, limiting factors, and how photosynthesis and respiration cycle matter while energy flows.",
+    "department": "Science",
+    "subject": "Biology",
+    "courseIds": [
+      "04104",
+      "04109"
+    ],
+    "unit": "Energy in living systems",
+    "format": "topic",
+    "objectives": [
+      "Write the overall equation and trace each atom of CO₂ and water into sugar and O₂",
+      "Explain how pigments absorb light and why leaves look green",
+      "Describe how the light reactions make ATP, NADPH and O₂ in the thylakoid membranes",
+      "Account for the carbon, ATP and NADPH used by the Calvin cycle in the stroma",
+      "Identify limiting factors from graphs and data and design a fair rate experiment",
+      "Connect photosynthesis and respiration through matter cycling, energy flow and Earth's atmosphere"
+    ],
+    "prerequisites": [
+      "Basic cell structure, including chloroplasts and mitochondria",
+      "Balanced chemical equations",
+      "ATP and electron carriers (see Cellular respiration and fermentation)"
+    ],
+    "sections": [
+      {
+        "id": "overview",
+        "title": "Photosynthesis at a glance: equation, chloroplast and leaf"
+      },
+      {
+        "id": "light-pigments",
+        "title": "Light and pigments"
+      },
+      {
+        "id": "light-reactions",
+        "title": "The light-dependent reactions"
+      },
+      {
+        "id": "calvin-cycle",
+        "title": "The Calvin cycle: building sugar from CO₂"
+      },
+      {
+        "id": "limiting-factors",
+        "title": "Limiting factors: what controls the rate"
+      },
+      {
+        "id": "connections",
+        "title": "Photosynthesis and respiration: one system"
+      }
+    ],
+    "questionCount": 30,
+    "questionMix": {
+      "foundation": 7,
+      "application": 12,
+      "reasoning": 11,
+      "written": 4
+    },
+    "readingMinutes": 35,
+    "words": 4576
+  }
+]

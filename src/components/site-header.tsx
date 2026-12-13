@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 
 import type { Theme } from '../brand'
 import type { Viewer } from '../access'
+import { MEMBERSHIP_ONE_TIME_USD } from '../config'
 import { AccountMenu, Logo, ThemeToggle } from './ui'
 
 function useScrolled(threshold = 8) {
@@ -28,7 +29,7 @@ export function SiteHeader({
   onToggleTheme: () => void
   returnTo: string
   onCodes?: () => void
-  /** The landing page shows its section links and "Unlock all". */
+  /** The landing page shows its section links and the "Join" button. */
   home?: boolean
 }) {
   const scrolled = useScrolled()
@@ -49,7 +50,7 @@ export function SiteHeader({
           <AccountMenu viewer={viewer} returnTo={returnTo} onCodes={onCodes} />
           {home && (
             <a href="#unlock" className="qf-btn qf-btn-primary qf-btn-sm qf-hide-sm">
-              Unlock all
+              Join from ${MEMBERSHIP_ONE_TIME_USD}
             </a>
           )}
         </div>

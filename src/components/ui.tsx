@@ -131,7 +131,10 @@ export function AccountMenu({
   if (!viewer.user) {
     return (
       <a className="qf-btn qf-btn-ink qf-btn-sm" href={loginHref(returnTo)}>
-        Sign in<span className="qf-hide-sm">&nbsp;with Whop</span>
+        {/* One flex child, so the button gap does not widen the space before "with". */}
+        <span>
+          Sign in<span className="qf-hide-sm"> with Whop</span>
+        </span>
       </a>
     )
   }

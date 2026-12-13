@@ -11,3 +11,9 @@ dist-ssr
 .vinxi
 __unconfig*
 todos.json
+.superpowers/
+
+# Paid lesson content and answer banks stay out of this public repo
+content/
+src/server/lessons/
+.superpowers/

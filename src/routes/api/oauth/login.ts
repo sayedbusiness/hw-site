@@ -1,6 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { setCookie } from '@tanstack/react-start/server'
 
+import { devSignInAvailable, devUser, writeDevSession } from '@/lib/session'
+
 const SCOPES = 'openid profile email'
 
 function base64url(bytes: Uint8Array): string {
@@ -24,6 +26,15 @@ export const Route = createFileRoute('/api/oauth/login')({
     handlers: {
       GET: async ({ request }) => {
         const url = new URL(request.url)
+
+        // On the local dev server only: Whop sign-in can't complete there, so sign in as the CLI's account.
+        if (import.meta.env.DEV && devSignInAvailable(request)) {
+          const back = url.searchParams.get('redirect_to') ?? '/'
+          const safe = /^\/(?![/\\])/.test(back) ? back : '/'
+          if (!(await devUser())) return new Response(null, { status: 302, headers: { Location: '/?error=auth_failed' } })
+          await writeDevSession()
+          return new Response(null, { status: 302, headers: { Location: safe } })
+        }
         const verifier = randomString()
         const state = randomString()
         const nonce = randomString()

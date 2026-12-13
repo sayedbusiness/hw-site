@@ -14,6 +14,7 @@ type Membership = {
   user?: { id: string } | null
   product?: { id: string } | null
   plan?: { id: string } | null
+  created_at?: string
 }
 
 const memberUser = (m: Membership) => m.user_id ?? m.user?.id ?? null
@@ -52,7 +53,7 @@ export class WhopApiError extends Error {
  * the business, never for the visitor. WHOP_API_KEY only exists on a dev server.
  */
 export async function api<T>(path: string): Promise<T> {
-  const response = await fetch(`${process.env.WHOP_API_ORIGIN}/api/v1${path}`, {
+  const response = await fetch(`${process.env.WHOP_API_ORIGIN ?? 'https://api.whop.com'}/api/v1${path}`, {
     headers: { 'Api-Version-Date': API_VERSION, Authorization: `Bearer ${process.env.WHOP_API_KEY ?? ''}` },
   })
   if (!response.ok) {
@@ -67,6 +68,8 @@ export type WhopStanding = {
   community: boolean
   /** Library item slugs the user holds a paid membership for. */
   purchased: string[]
+  /** When each purchased slug was first bought (earliest held membership), as an ISO time, if Whop reported it. */
+  purchasedAt: Record<string, string>
 }
 
 const SLUG_BY_PLAN = Object.fromEntries(Object.entries(PLAN_IDS).map(([slug, plan]) => [plan, slug]))
@@ -77,9 +80,24 @@ export async function whopStanding(userId: string): Promise<WhopStanding> {
   for (const s of HELD_STATUSES) params.append('statuses[]', s)
   for (const p of [COMMUNITY_PRODUCT_ID, LIBRARY_PRODUCT_ID]) params.append('product_ids[]', p)
 
-  const { data } = await api<{ data: Membership[] }>(`/memberships?${params}`)
+  const data:Membership[]=[]
+  const seen=new Set<string>()
+  while(true) {
+    const page=await api<{data:Membership[];page_info?:{has_next_page:boolean;end_cursor:string|null}}>(`/memberships?${params}`)
+    data.push(...page.data)
+    if(!page.page_info?.has_next_page)break
+    const cursor=page.page_info.end_cursor
+    if(!cursor||seen.has(cursor))throw new Error('Invalid membership pagination')
+    seen.add(cursor);params.set('after',cursor)
+  }
   const mine = data.filter((m) => memberUser(m) === userId && HELD_STATUSES.includes(m.status))
+  const purchasedAt: Record<string, string> = {}
+  for (const m of mine) {
+    const slug = memberProduct(m) === LIBRARY_PRODUCT_ID ? SLUG_BY_PLAN[memberPlan(m)] : undefined
+    if (slug && m.created_at && !(purchasedAt[slug] && purchasedAt[slug] <= m.created_at)) purchasedAt[slug] = m.created_at
+  }
   return {
+    purchasedAt,
     community: mine.some((m) => memberProduct(m) === COMMUNITY_PRODUCT_ID),
     purchased: [
       ...new Set(

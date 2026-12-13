@@ -1,0 +1,49 @@
+{
+  "slug": "qa-sample-lesson",
+  "title": "QA sample: every block type",
+  "description": "Synthetic lesson that exercises every block, math, chemistry, graphs, tables and all question types.",
+  "department": "Mathematics",
+  "subject": "QA",
+  "courseIds": ["03015"],
+  "unit": "Verification",
+  "status": "draft",
+  "prerequisites": ["Reading y = mx + b"],
+  "objectives": ["See every block render", "Answer each question type", "Check graph tools"],
+  "keyTerms": [{ "term": "Slope", "definition": "Rate of change \\(m = \\frac{\\Delta y}{\\Delta x}\\)." }],
+  "summary": ["Slope is **rise over run**.", "A price of $5 stays plain text, not math."],
+  "sections": [
+    {
+      "id": "lines",
+      "title": "Lines and slope",
+      "blocks": [
+        { "type": "text", "text": "A line is \\(y = mx + b\\). **Bold**, *italic* and <script>alert(1)</script> stays text." },
+        { "type": "math", "tex": "m = \\frac{y_2 - y_1}{x_2 - x_1}" },
+        { "type": "callout", "tone": "key", "title": "Remember", "text": "Positive slope rises left to right." },
+        { "type": "callout", "tone": "warning", "text": "Do not swap the order of subtraction in only one place." },
+        { "type": "list", "ordered": true, "items": ["Pick two points.", "Subtract the y-values.", "Divide by the x-difference."] },
+        { "type": "table", "table": { "caption": "Points on y = 2x + 1", "columns": ["x", "y"], "rows": [["0", "1"], ["1", "3"], ["2", "5"]] } },
+        { "type": "graph", "graph": { "caption": "Drag m and b", "xMin": -6, "xMax": 6, "yMin": -6, "yMax": 6, "functions": [{ "expr": "m*x+b", "label": "f(x)" }, { "expr": "1/(x-2)", "label": "g(x)" }], "params": [{ "name": "m", "min": -3, "max": 3, "step": 0.5, "value": 2 }, { "name": "b", "min": -4, "max": 4, "step": 1, "value": 1 }], "points": [{ "x": 0, "y": 1, "label": "y-intercept" }] } },
+        { "type": "example", "title": "Slope from two points", "prompt": "Find the slope through (1, 3) and (4, 9).", "steps": ["\\(\\Delta y = 9 - 3 = 6\\)", "\\(\\Delta x = 4 - 1 = 3\\)", "\\(m = 6/3 = 2\\)"], "answer": "\\(m = 2\\)" },
+        { "type": "terms", "items": [{ "term": "Intercept", "definition": "Where the graph crosses an axis." }] }
+      ],
+      "pitfalls": ["Writing \\(\\frac{\\Delta x}{\\Delta y}\\) instead of \\(\\frac{\\Delta y}{\\Delta x}\\)."]
+    },
+    {
+      "id": "chem",
+      "title": "Chemistry notation",
+      "blocks": [
+        { "type": "text", "text": "Water forms by \\(\\ce{2H2 + O2 -> 2H2O}\\)." },
+        { "type": "graph", "graph": { "caption": "Scatter data", "xMin": 0, "xMax": 10, "yMin": 0, "yMax": 20, "functions": [], "points": [{ "x": 1, "y": 3 }, { "x": 4, "y": 9 }, { "x": 8, "y": 17 }], "xLabel": "time (s)", "yLabel": "distance (m)" } },
+        { "type": "example", "prompt": "Moles of water from 2 mol \\(\\ce{H2}\\)?", "steps": ["Ratio 2 : 2", "2 mol"], "answer": "2 mol" }
+      ],
+      "pitfalls": []
+    }
+  ],
+  "questions": [
+    { "id": "q1", "section": "lines", "difficulty": "application", "type": "numeric", "prompt": "For \\(y = 2x + 1\\), find \\(y\\) when \\(x = 2.5\\).", "answer": "6", "tolerance": 0.01, "explanation": "Substitute: \\(2(2.5) + 1 = 6\\). Multiply first, then add the intercept." },
+    { "id": "q2", "section": "lines", "difficulty": "foundation", "type": "choice", "prompt": "Which is the slope of \\(y = -3x + 4\\)?", "choices": ["\\(-3\\)", "\\(4\\)", "\\(3\\)", "\\(-4\\)"], "answer": "\\(-3\\)", "explanation": "The coefficient of \\(x\\) is the slope; 4 is the y-intercept, a common confusion." },
+    { "id": "q3", "section": "chem", "difficulty": "reasoning", "type": "written", "stimulus": "A student writes \\(\\ce{H2 + O2 -> H2O}\\).", "table": { "columns": ["Atom", "Left", "Right"], "rows": [["H", "2", "2"], ["O", "2", "1"]] }, "prompt": "Explain what is wrong and fix it.", "answer": "Oxygen is unbalanced; \\(\\ce{2H2 + O2 -> 2H2O}\\).", "explanation": "Count atoms on each side: oxygen has 2 on the left and 1 on the right, so coefficients must change.", "rubric": ["Identifies oxygen as unbalanced", "Gives the balanced equation"] },
+    { "id": "q4", "section": "lines", "difficulty": "application", "type": "choice", "prompt": "From the graph, where is \\(g(x)\\) undefined?", "graph": { "caption": "g(x) = 1/(x − 2)", "xMin": -4, "xMax": 6, "yMin": -5, "yMax": 5, "functions": [{ "expr": "1/(x-2)", "label": "g(x)" }] }, "choices": ["\\(x = 2\\)", "\\(x = 0\\)", "\\(x = -2\\)", "\\(y = 0\\)"], "answer": "\\(x = 2\\)", "explanation": "The denominator is zero at \\(x = 2\\), giving a vertical asymptote; y = 0 is the horizontal asymptote." }
+  ],
+  "references": [{ "label": "OpenStax Algebra and Trigonometry", "url": "https://openstax.org/details/books/algebra-and-trigonometry-2e" }]
+}
